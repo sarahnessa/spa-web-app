@@ -94,24 +94,26 @@ export default function Layout() {
             aria-controls="mobile-navigation"
             style={{ color: 'var(--foreground)' }}
           >
-            <div
-              className="w-5 h-0.5 mb-1.5 transition-all duration-300 ease-in-out"
-              style={{
-                backgroundColor: 'currentColor',
-                transform: menuOpen ? 'rotate(45deg) translateY(14px)' : '',
-              }}
-            />
-            <div
-              className="w-5 h-0.5 mb-1.5 transition-all duration-300 ease-in-out"
-              style={{ backgroundColor: 'currentColor', opacity: menuOpen ? 0 : 1 }}
-            />
-            <div
-              className="w-5 h-0.5 transition-all duration-300 ease-in-out"
-              style={{
-                backgroundColor: 'currentColor',
-                transform: menuOpen ? 'rotate(-45deg) translateY(-14px)' : '',
-              }}
-            />
+            <div className="relative w-5 h-4 flex flex-col justify-between">
+              <span
+                className={`block h-0.5 w-5 rounded-full transition-all duration-300 ease-in-out ${
+                  menuOpen ? 'absolute top-1/2 -translate-y-1/2 rotate-45' : ''
+                }`}
+                style={{ backgroundColor: 'currentColor' }}
+              />
+              <span
+                className={`block h-0.5 w-5 rounded-full transition-all duration-300 ease-in-out ${
+                  menuOpen ? 'opacity-0' : 'opacity-100'
+                }`}
+                style={{ backgroundColor: 'currentColor' }}
+              />
+              <span
+                className={`block h-0.5 w-5 rounded-full transition-all duration-300 ease-in-out ${
+                  menuOpen ? 'absolute top-1/2 -translate-y-1/2 -rotate-45' : ''
+                }`}
+                style={{ backgroundColor: 'currentColor' }}
+              />
+            </div>
           </button>
         </div>
 

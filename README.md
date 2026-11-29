@@ -1,32 +1,29 @@
-# React + TypeScript + Vite
+# Serenova Wellness Spa
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A responsive single-page wellness and spa web application built with **React**, **TypeScript**, **Vite**, and **Tailwind CSS**, featuring comprehensive testing via **Playwright** and **Vitest**.
 
-Currently, two official plugins are available:
+## Highlights
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Responsive Booking Flow:** Seamless navigation across _Home_, _About Us_, _Book Now_, _Gallery_, and _Contact_ with a mobile-friendly drawer.
+- **Accessible & Tested:** Uses semantic markup, ARIA attributes, and automated checks with `vitest-axe` and Playwright across Chromium, Firefox, WebKit, and mobile viewports.
+- **Modern Stack:** React 19, TypeScript, Vite, Tailwind CSS v4, Oxlint, and Prettier.
 
-## React Compiler
+## Project Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```text
+├── e2e/                 # Playwright multi-browser E2E tests
+├── src/                 # React components, pages, and styles
+├── tests/               # Vitest unit & accessibility tests
+├── playwright.config.ts # E2E & mobile viewport configuration
+└── vite.config.ts       # Vite & Vitest configuration
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Quick Start & Testing
+
+```bash
+npm install               # Install dependencies
+npm run dev               # Start dev server at http://localhost:5173/spa-web-app/
+npm run test              # Run Vitest unit & a11y tests
+npx npm run test:e2e      # Run Playwright E2E tests
+npm run build             # Production build
+```
