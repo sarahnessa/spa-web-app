@@ -27,3 +27,12 @@ npm run test              # Run Vitest unit & a11y tests
 npx npm run test:e2e      # Run Playwright E2E tests
 npm run build             # Production build
 ```
+
+---
+
+## Author
+
+**Sarah Nessa** — Front-End Developer
+
+- GitHub: [@sarahnessa](https://github.com)
+- Email: sarahnessaa@gmail.com
