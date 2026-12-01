@@ -2,6 +2,8 @@
 
 A responsive single-page wellness and spa web application built with **React**, **TypeScript**, **Vite**, and **Tailwind CSS**, featuring comprehensive testing via **Playwright** and **Vitest**.
 
+**Live Demo**: [https://sarahnessa.github.io/spa-web-app/](https://sarahnessa.github.io/spa-web-app/)
+
 ## Highlights
 
 - **Responsive Booking Flow:** Seamless navigation across _Home_, _About Us_, _Book Now_, _Gallery_, and _Contact_ with a mobile-friendly drawer.
