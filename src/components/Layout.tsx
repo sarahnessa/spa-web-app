@@ -12,6 +12,7 @@ const navLinks = [
 
 export default function Layout() {
   const { pathname } = useLocation();
+  const isHome = pathname === '/';
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -30,10 +31,16 @@ export default function Layout() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--background)' }}>
       <header
-        className="sticky top-0 z-50"
-        style={{ backgroundColor: 'var(--background)', borderBottom: '1px solid var(--border)' }}
+        className={`sticky top-0 z-50 ${isHome ? 'site-header' : ''}`}
+        style={
+          isHome
+            ? undefined
+            : { backgroundColor: 'var(--background)', borderBottom: '1px solid var(--border)' }
+        }
       >
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div
+          className={`${isHome ? 'site-header__bar ' : ''}max-w-6xl mx-auto px-6 py-4 flex items-center justify-between`}
+        >
           <Link to="/" className="flex items-center gap-3 group">
             <div className="relative w-10 h-10">
               <BlobSmall color="var(--primary)" className="absolute inset-0 w-full h-full" />
@@ -78,7 +85,10 @@ export default function Layout() {
             <Link
               to="/booking"
               className="px-5 py-2 rounded-full text-sm font-semibold transition-all duration-200 hover:opacity-90"
-              style={{ backgroundColor: 'var(--primary)', color: 'var(--primary-foreground)' }}
+              style={{
+                backgroundColor: 'var(--primary-strong)',
+                color: 'var(--primary-foreground)',
+              }}
             >
               Book a Session
             </Link>

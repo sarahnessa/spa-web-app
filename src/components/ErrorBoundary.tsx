@@ -27,7 +27,7 @@ export default class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBo
     if (this.state.hasError) {
       return (
         <main className="flex min-h-screen items-center justify-center bg-[var(--background)] px-6 py-16 text-center text-[var(--foreground)]">
-          <section aria-labelledby="application-error-title" className="max-w-lg">
+          <section aria-labelledby="application-error-title" className="site-panel max-w-lg p-8">
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[var(--primary)]">
               A moment of pause
             </p>
@@ -40,7 +40,7 @@ export default class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBo
             <button
               type="button"
               onClick={this.retry}
-              className="rounded-full bg-[var(--primary)] px-6 py-3 text-sm font-semibold text-[var(--primary-foreground)] transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ring)]"
+              className="rounded-full bg-[var(--primary-strong)] px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ring)]"
             >
               Try again
             </button>

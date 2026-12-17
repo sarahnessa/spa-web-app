@@ -151,7 +151,7 @@ export default function Gallery() {
         <BlobLilac className="absolute top-60 -left-20 w-72 h-72 pointer-events-none opacity-40" />
 
         {/* Header */}
-        <section className="py-20 text-center relative">
+        <section className="site-intro py-20 text-center relative">
           <div className="max-w-2xl mx-auto px-6">
             <p
               className="text-xs tracking-[0.3em] uppercase font-semibold mb-3"
@@ -182,7 +182,7 @@ export default function Gallery() {
               aria-pressed={activeCategory === cat}
               className="px-5 py-2 rounded-full text-sm font-semibold transition-all duration-200"
               style={{
-                backgroundColor: activeCategory === cat ? 'var(--primary)' : 'var(--muted)',
+                backgroundColor: activeCategory === cat ? 'var(--primary)' : 'var(--surface-lilac)',
                 color: activeCategory === cat ? 'white' : 'var(--muted-foreground)',
               }}
             >
@@ -258,7 +258,7 @@ export default function Gallery() {
                 aria-label="Close image"
                 onClick={() => setLightbox(null)}
                 className="absolute -top-4 -right-4 w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-lg"
-                style={{ backgroundColor: 'var(--primary)', color: 'var(--foreground)' }}
+                style={{ backgroundColor: 'var(--primary-strong)', color: 'white' }}
               >
                 ×
               </button>

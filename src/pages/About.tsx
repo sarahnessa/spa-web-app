@@ -76,7 +76,7 @@ export default function About() {
 
       <div className="overflow-hidden">
         {/* Hero */}
-        <section className="relative py-24 text-center overflow-hidden">
+        <section className="site-intro relative py-24 text-center overflow-hidden">
           <BlobGreen className="absolute -top-16 -left-16 w-72 h-72 pointer-events-none" />
           <BlobLilac className="absolute -top-8 -right-16 w-64 h-64 pointer-events-none" />
           <div className="relative max-w-3xl mx-auto px-6">
@@ -167,7 +167,7 @@ export default function About() {
         </section>
 
         {/* Values section */}
-        <section className="py-24 mt-10" style={{ backgroundColor: 'var(--card)' }}>
+        <section className="about-values py-24 mt-10">
           <div className="max-w-5xl mx-auto px-6 text-center">
             <h2
               className="font-serif text-4xl font-semibold mb-4"

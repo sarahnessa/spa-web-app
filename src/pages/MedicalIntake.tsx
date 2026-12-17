@@ -115,7 +115,7 @@ export default function MedicalIntake() {
         <BlobGreen className="absolute -top-16 -left-16 w-72 h-72 pointer-events-none opacity-50" />
         <BlobLilac className="absolute top-80 -right-20 w-64 h-64 pointer-events-none opacity-40" />
         <div className="max-w-3xl mx-auto px-6 py-16 relative">
-          <header className="text-center mb-10">
+          <header className="site-intro px-6 py-8 text-center mb-10">
             <p
               className="text-xs tracking-[0.3em] uppercase font-semibold mb-3"
               style={{ color: 'var(--primary)' }}
@@ -134,8 +134,7 @@ export default function MedicalIntake() {
           </header>
 
           <form
-            className="rounded-2xl p-6 sm:p-9 space-y-8"
-            style={{ backgroundColor: 'var(--card)' }}
+            className="site-panel p-6 sm:p-9 space-y-8"
             onSubmit={(event) => {
               event.preventDefault();
               setSubmitted(true);
@@ -214,7 +213,7 @@ export default function MedicalIntake() {
             </Section>
 
             <div
-              className="rounded-xl border p-4 text-sm leading-relaxed"
+              className="site-note rounded-xl border p-4 text-sm leading-relaxed"
               style={{ borderColor: 'var(--border)', color: 'var(--muted-foreground)' }}
               role="note"
             >
@@ -237,7 +236,7 @@ export default function MedicalIntake() {
                 ref={submitRef}
                 type="submit"
                 className="px-7 py-3 rounded-full text-sm font-semibold"
-                style={{ backgroundColor: 'var(--primary)', color: 'var(--foreground)' }}
+                style={{ backgroundColor: 'var(--primary-strong)', color: 'white' }}
               >
                 Submit Intake Form
               </button>
@@ -252,8 +251,8 @@ export default function MedicalIntake() {
             role="alertdialog"
             aria-modal="true"
             aria-labelledby="intake-success-title"
-            className="w-full max-w-md rounded-2xl p-8 text-center shadow-xl"
-            style={{ backgroundColor: 'var(--card)', color: 'var(--foreground)' }}
+            className="site-panel w-full max-w-md p-8 text-center"
+            style={{ color: 'var(--foreground)' }}
           >
             <h2 id="intake-success-title" className="font-serif text-2xl font-semibold mb-3">
               Intake Form Submitted
@@ -264,7 +263,7 @@ export default function MedicalIntake() {
             <Link
               to="/booking"
               className="inline-block px-7 py-3 rounded-full text-sm font-semibold"
-              style={{ backgroundColor: 'var(--primary)', color: 'var(--foreground)' }}
+              style={{ backgroundColor: 'var(--primary-strong)', color: 'white' }}
             >
               Go back to set your appointment
             </Link>

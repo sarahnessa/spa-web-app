@@ -41,7 +41,7 @@ export default function Contact() {
         <BlobLilac className="absolute top-32 -right-16 w-72 h-72 pointer-events-none opacity-45" />
 
         {/* Header */}
-        <section className="py-20 text-center relative">
+        <section className="site-intro py-20 text-center relative">
           <div className="max-w-2xl mx-auto px-6">
             <p
               className="text-sm tracking-[0.3em] uppercase font-semibold mb-3"
@@ -164,7 +164,7 @@ export default function Contact() {
                   <div
                     className="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0"
                     style={{
-                      backgroundColor: '#6BA5A035',
+                      backgroundColor: 'color-mix(in srgb, var(--surface-mint) 58%, transparent)',
                       color: 'var(--primary)',
                     }}
                   >
@@ -255,7 +255,7 @@ export default function Contact() {
 
         {/* Contact form */}
         <div className="max-w-6xl mx-auto px-6 pb-24">
-          <div className="rounded-2xl p-10" style={{ backgroundColor: 'var(--card)' }}>
+          <div className="site-panel p-10">
             {sent ? (
               <div className="text-center py-14">
                 <div className="text-5xl mb-5">🌿</div>
@@ -275,7 +275,7 @@ export default function Contact() {
                     setForm({ name: '', email: '', subject: '', message: '' });
                   }}
                   className="mt-8 px-8 py-3 rounded-full text-base font-semibold"
-                  style={{ backgroundColor: 'var(--primary)', color: 'var(--foreground)' }}
+                  style={{ backgroundColor: 'var(--primary-strong)', color: 'white' }}
                 >
                   Send another message
                 </button>
@@ -393,7 +393,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   className="w-full py-4 rounded-full font-bold text-base transition-all duration-200 hover:opacity-90"
-                  style={{ backgroundColor: 'var(--primary)', color: 'var(--foreground)' }}
+                  style={{ backgroundColor: 'var(--primary-strong)', color: 'white' }}
                 >
                   Send Message
                 </button>

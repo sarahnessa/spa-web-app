@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link } from 'react-router';
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router';
 import { Helmet } from 'react-helmet-async';
 import { BlobGreen, BlobLilac } from '../components/Blobs';
 import { IconMeditation } from './Home';
@@ -122,11 +122,6 @@ function dateKey(date: Date) {
   return `${year}-${month}-${day}`;
 }
 
-function parseDateKey(key: string) {
-  const [year, month, day] = key.split('-').map(Number);
-  return new Date(year, month - 1, day);
-}
-
 function formatTime(time: string) {
   const [hours, minutes] = time.split(':').map(Number);
   const suffix = hours >= 12 ? 'PM' : 'AM';
@@ -154,6 +149,7 @@ interface FormData {
 }
 
 export default function Booking() {
+  const { hash } = useLocation();
   const [step, setStep] = useState<Step>('service');
   const [submitted, setSubmitted] = useState(false);
   const [calendarMonth, setCalendarMonth] = useState(
@@ -173,6 +169,12 @@ export default function Booking() {
 
   const steps: Step[] = ['service', 'datetime', 'details', 'confirm'];
   const stepIndex = steps.indexOf(step);
+
+  useEffect(() => {
+    if (hash === '#choose-treatment') {
+      document.getElementById('choose-treatment')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [hash]);
 
   const selectedService = services.find((s) => s.id === form.service);
   const matchingClinicians = clinicians.filter((clinician) =>
@@ -205,8 +207,6 @@ export default function Booking() {
       .sort()
       .map(formatTime);
   }
-
-  const selectedDateTimes = form.date ? availableTimes(parseDateKey(form.date)) : [];
 
   function isDateAvailable(date: Date) {
     return date >= today && availableTimes(date).length > 0;
@@ -269,7 +269,7 @@ export default function Booking() {
               });
             }}
             className="px-7 py-3 rounded-full text-sm font-semibold"
-            style={{ backgroundColor: 'var(--primary)', color: 'var(--foreground)' }}
+            style={{ backgroundColor: 'var(--primary-strong)', color: 'white' }}
           >
             Book another session
           </button>
@@ -301,7 +301,7 @@ export default function Booking() {
         <BlobLilac className="absolute top-40 -right-20 w-64 h-64 pointer-events-none opacity-50" />
 
         <div className="max-w-2xl mx-auto px-6 py-20 relative">
-          <div className="text-center mb-12">
+          <div className="site-intro px-6 py-8 text-center mb-12">
             <p
               className="text-xs tracking-[0.3em] uppercase font-semibold mb-3"
               style={{ color: 'var(--primary)' }}
@@ -366,11 +366,12 @@ export default function Booking() {
             </div>
           )}
 
-          <div className="rounded-2xl p-8" style={{ backgroundColor: 'var(--card)' }}>
+          <div className="site-panel p-8">
             {/* Step 1: Service */}
             {step === 'service' && (
               <div>
                 <h2
+                  id="choose-treatment"
                   className="font-serif text-2xl font-semibold mb-2"
                   style={{ color: 'var(--foreground)' }}
                 >
@@ -394,7 +395,10 @@ export default function Booking() {
                       className="text-left p-4 rounded-xl border-2 transition-all duration-200"
                       style={{
                         borderColor: form.service === s.id ? 'var(--primary)' : 'var(--border)',
-                        backgroundColor: form.service === s.id ? '#A8C89E20' : 'var(--background)',
+                        backgroundColor:
+                          form.service === s.id
+                            ? 'color-mix(in srgb, var(--surface-mint) 46%, var(--background))'
+                            : 'var(--background)',
                       }}
                     >
                       <div className="font-semibold text-sm" style={{ color: 'var(--foreground)' }}>
@@ -564,7 +568,10 @@ export default function Booking() {
                         className="py-2.5 rounded-xl text-xs font-semibold border-2 transition-all duration-200"
                         style={{
                           borderColor: form.time === t ? 'var(--primary)' : 'var(--border)',
-                          backgroundColor: form.time === t ? '#A8C89E20' : 'var(--background)',
+                          backgroundColor:
+                            form.time === t
+                              ? 'color-mix(in srgb, var(--surface-mint) 46%, var(--background))'
+                              : 'var(--background)',
                           color: 'var(--foreground)',
                         }}
                       >
@@ -782,7 +789,7 @@ export default function Booking() {
                   onClick={next}
                   disabled={!canProceed()}
                   className="px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 disabled:opacity-40"
-                  style={{ backgroundColor: 'var(--primary)', color: 'var(--foreground)' }}
+                  style={{ backgroundColor: 'var(--primary-strong)', color: 'white' }}
                 >
                   Continue
                 </button>
@@ -790,7 +797,7 @@ export default function Booking() {
                 <button
                   onClick={() => setSubmitted(true)}
                   className="px-6 py-2.5 rounded-full text-sm font-semibold"
-                  style={{ backgroundColor: 'var(--primary)', color: 'var(--foreground)' }}
+                  style={{ backgroundColor: 'var(--primary-strong)', color: 'white' }}
                 >
                   Confirm Booking
                 </button>
