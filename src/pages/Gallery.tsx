@@ -5,58 +5,58 @@ import { BlobGreen, BlobLilac, BlobBlue } from '../components/Blobs';
 const photos = [
   {
     id: 1,
-    src: 'https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=700&h=520&fit=crop&auto=format',
+    src: 'https://images.pexels.com/photos/6560273/pexels-photo-6560273.jpeg?w=700&h=520&fit=crop&auto=format',
     thumb:
-      'https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=400&h=300&fit=crop&auto=format',
-    alt: 'Spa treatment room with soft candlelight and botanical arrangements',
+      'https://images.pexels.com/photos/6560273/pexels-photo-6560273.jpeg?w=400&h=300&fit=crop&auto=format',
+    alt: 'Spa treatment room with soft candlelight and herbal arrangement',
     category: 'Spaces',
   },
   {
     id: 2,
-    src: 'https://images.unsplash.com/photo-1634992186330-283b9da965a7?w=700&h=520&fit=crop&auto=format',
+    src: 'https://images.pexels.com/photos/17890769/pexels-photo-17890769.jpeg?w=700&h=520&fit=crop&auto=format',
     thumb:
-      'https://images.unsplash.com/photo-1634992186330-283b9da965a7?w=400&h=300&fit=crop&auto=format',
+      'https://images.pexels.com/photos/17890769/pexels-photo-17890769.jpeg?w=400&h=300&fit=crop&auto=format',
     alt: 'Warm herbal bowl with fresh botanicals for a wrap treatment',
     category: 'Treatments',
   },
   {
     id: 3,
-    src: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=700&h=520&fit=crop&auto=format',
+    src: 'https://images.pexels.com/photos/12115040/pexels-photo-12115040.jpeg?w=700&h=520&fit=crop&auto=format',
     thumb:
-      'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=400&h=300&fit=crop&auto=format',
+      'https://images.pexels.com/photos/12115040/pexels-photo-12115040.jpeg?w=400&h=300&fit=crop&auto=format',
     alt: 'Facial treatment using botanical serums and gentle massage',
     category: 'Treatments',
   },
   {
     id: 4,
-    src: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=700&h=520&fit=crop&auto=format',
+    src: 'https://images.pexels.com/photos/6724507/pexels-photo-6724507.jpeg?w=700&h=520&fit=crop&auto=format',
     thumb:
-      'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=400&h=300&fit=crop&auto=format',
-    alt: 'Serene spa waiting area with linen cushions and dried flowers',
+      'https://images.pexels.com/photos/6724507/pexels-photo-6724507.jpeg?w=400&h=300&fit=crop&auto=format',
+    alt: 'Serene spa waiting area with massage tincture, linen towel, and fresh flowers',
     category: 'Spaces',
   },
   {
     id: 5,
-    src: 'https://images.unsplash.com/photo-1565033624234-3fcd6717568a?w=400&h=300&fit=crop&auto=format',
+    src: 'https://images.pexels.com/photos/1138746/pexels-photo-1138746.jpeg?w=700&h=520&fit=crop&auto=format',
     thumb:
-      'https://images.unsplash.com/photo-1565033624234-3fcd6717568a?w=400&h=300&fit=crop&auto=format',
+      'https://images.pexels.com/photos/1138746/pexels-photo-1138746.jpeg?w=400&h=300&fit=crop&auto=format',
     alt: 'Tinctures, massage oils, and apothecary on a wooden shelf',
     category: 'Botanicals',
   },
   {
     id: 6,
-    src: 'https://images.unsplash.com/photo-1755610146353-d22fe8083edb?w=700&h=520&fit=crop&auto=format',
+    src: 'https://images.pexels.com/photos/31690582/pexels-photo-31690582.jpeg?w=700&h=520&fit=crop&auto=format',
     thumb:
-      'https://images.unsplash.com/photo-1755610146353-d22fe8083edb?w=400&h=300&fit=crop&auto=format',
+      'https://images.pexels.com/photos/31690582/pexels-photo-31690582.jpeg?w=400&h=300&fit=crop&auto=format',
     alt: 'Hot stone preparation for a hot stone massage treatment',
     category: 'Treatments',
   },
   {
     id: 7,
-    src: 'https://images.unsplash.com/photo-1771979788833-561c832025c3?w=700&h=520&fit=crop&auto=format',
+    src: 'https://images.pexels.com/photos/17152661/pexels-photo-17152661.jpeg?w=700&h=520&fit=crop&auto=format',
     thumb:
-      'https://images.unsplash.com/photo-1771979788833-561c832025c3?w=400&h=300&fit=crop&auto=format',
-    alt: 'Bamboo forest path leading to the spa entrance',
+      'https://images.pexels.com/photos/17152661/pexels-photo-17152661.jpeg?w=400&h=300&fit=crop&auto=format',
+    alt: 'Sunlit forest path leading to the spa entrance',
     category: 'Nature',
   },
   {
@@ -64,22 +64,22 @@ const photos = [
     src: 'https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=700&h=520&fit=crop&auto=format',
     thumb:
       'https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=400&h=300&fit=crop&auto=format',
-    alt: 'Meditation garden with moss-covered stones and gentle water',
+    alt: 'Quiet woodland meditation space framed by native shrubs and cedar cabins',
     category: 'Nature',
   },
   {
     id: 9,
-    src: 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=700&h=520&fit=crop&auto=format',
+    src: 'https://images.pexels.com/photos/6620860/pexels-photo-6620860.jpeg?w=700&h=520&fit=crop&auto=format',
     thumb:
-      'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=400&h=300&fit=crop&auto=format',
+      'https://images.pexels.com/photos/6620860/pexels-photo-6620860.jpeg?w=400&h=300&fit=crop&auto=format',
     alt: 'Stone bathtub for after-treatment release and relaxation',
     category: 'Spaces',
   },
   {
     id: 10,
-    src: 'https://images.unsplash.com/photo-1585815157396-ad62043f721b?w=700&h=520&fit=crop&auto=format',
+    src: 'https://images.pexels.com/photos/36077580/pexels-photo-36077580.jpeg?w=700&h=520&fit=crop&auto=format',
     thumb:
-      'https://images.unsplash.com/photo-1585815157396-ad62043f721b?w=400&h=300&fit=crop&auto=format',
+      'https://images.pexels.com/photos/36077580/pexels-photo-36077580.jpeg?w=400&h=300&fit=crop&auto=format',
     alt: 'Private hot coal sauna room with skylight',
     category: 'Spaces',
   },
