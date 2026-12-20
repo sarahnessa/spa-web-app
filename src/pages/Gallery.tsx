@@ -209,7 +209,9 @@ export default function Gallery() {
                 <img
                   src={photo.thumb}
                   alt={photo.alt}
-                  className="w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  width={400}
+                  height={300}
+                  className="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                   onError={(e) => {
                     const img = e.currentTarget;
@@ -256,8 +258,9 @@ export default function Gallery() {
               <img
                 src={lightbox.src}
                 alt={lightbox.alt}
-                className="w-full rounded-2xl object-cover"
-                style={{ maxHeight: '80vh' }}
+                width={700}
+                height={520}
+                className="w-full aspect-[700/520] max-h-[80vh] w-auto mx-auto rounded-2xl object-cover"
               />
               <p className="text-center mt-4 text-sm text-white opacity-80">{lightbox.alt}</p>
               <button
