@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { Link, useLocation } from 'react-router';
 import { Helmet } from 'react-helmet-async';
 import { BlobGreen, BlobLilac } from '../components/Blobs';
@@ -169,6 +169,7 @@ export default function Booking() {
 
   const steps: Step[] = ['service', 'datetime', 'details', 'confirm'];
   const stepIndex = steps.indexOf(step);
+  const formTopRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (hash === '#choose-treatment') {
@@ -212,13 +213,23 @@ export default function Booking() {
     return date >= today && availableTimes(date).length > 0;
   }
 
+  function scrollToForm() {
+    formTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   function next() {
     const idx = steps.indexOf(step);
-    if (idx < steps.length - 1) setStep(steps[idx + 1]);
+    if (idx < steps.length - 1) {
+      setStep(steps[idx + 1]);
+      scrollToForm();
+    }
   }
   function back() {
     const idx = steps.indexOf(step);
-    if (idx > 0) setStep(steps[idx - 1]);
+    if (idx > 0) {
+      setStep(steps[idx - 1]);
+      scrollToForm();
+    }
   }
 
   function update(field: keyof FormData, value: string) {
@@ -267,6 +278,7 @@ export default function Booking() {
                 phone: '',
                 notes: '',
               });
+              window.scrollTo({ top: 200, behavior: 'smooth' });
             }}
             className="px-7 py-3 rounded-full text-sm font-semibold"
             style={{ backgroundColor: 'var(--primary-strong)', color: 'white' }}
@@ -317,7 +329,10 @@ export default function Booking() {
           </div>
 
           {/* Progress */}
-          <div className="flex items-center justify-center gap-3 mb-10">
+          <div
+            ref={formTopRef}
+            className="flex items-center justify-center gap-3 mb-10 scroll-mt-8"
+          >
             {['Service', 'Date & Time', 'Your Details', 'Confirm'].map((label, i) => (
               <div key={label} className="flex items-center gap-3">
                 <div className="flex flex-col items-center gap-1">
@@ -795,7 +810,10 @@ export default function Booking() {
                 </button>
               ) : (
                 <button
-                  onClick={() => setSubmitted(true)}
+                  onClick={() => {
+                    setSubmitted(true);
+                    window.scrollTo({ top: 0, behavior: 'instant' });
+                  }}
                   className="px-6 py-2.5 rounded-full text-sm font-semibold"
                   style={{ backgroundColor: 'var(--primary-strong)', color: 'white' }}
                 >

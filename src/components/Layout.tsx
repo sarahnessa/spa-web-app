@@ -1,4 +1,4 @@
-import { Link, useLocation, Outlet } from 'react-router';
+import { Link, useLocation, Outlet, ScrollRestoration } from 'react-router';
 import { useEffect, useRef, useState } from 'react';
 import { BlobSmall } from './Blobs';
 
@@ -227,6 +227,8 @@ export default function Layout() {
           © 2026 Serenova Wellness Spa. All rights reserved.
         </div>
       </footer>
+
+      <ScrollRestoration />
     </div>
   );
 }
