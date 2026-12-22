@@ -193,7 +193,7 @@ export default function Gallery() {
 
         {/* Grid */}
         <section className="max-w-6xl mx-auto px-6 pb-24">
-          <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
+          <div className="gallery-container columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
             {filtered.map((photo) => (
               <button
                 key={photo.id}

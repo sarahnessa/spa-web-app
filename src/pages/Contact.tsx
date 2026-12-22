@@ -1,6 +1,26 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { BlobGreen, BlobLilac, BlobBlue } from '../components/Blobs';
 import { Helmet } from 'react-helmet-async';
+import mapFallback from '../assets/seal-rock-map-fallback.png';
+
+function useWebGLSupport() {
+  const [supported, setSupported] = useState(true);
+
+  useEffect(() => {
+    try {
+      const canvas = document.createElement('canvas');
+      const gl =
+        canvas.getContext('webgl2') ||
+        canvas.getContext('webgl') ||
+        canvas.getContext('experimental-webgl');
+      setSupported(Boolean(gl));
+    } catch {
+      setSupported(false);
+    }
+  }, []);
+
+  return supported;
+}
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -11,9 +31,35 @@ export default function Contact() {
   });
   const [sent, setSent] = useState(false);
   const [mapReset, setMapReset] = useState(0);
+  const [imgError, setImgError] = useState(false);
 
-  const mapSource =
-    'https://www.openstreetmap.org/export/embed.html?bbox=-124.112885%2C44.463303%2C-124.052885%2C44.503303&layer=mapnik&marker=44.483303%2C-124.082885';
+  const hasWebGL = useWebGLSupport();
+  //const hasWebGL = false; // test Fallback
+
+  const lat = '44.483303';
+  const lng = '-124.082885';
+
+  // Google Maps (Map-only embed view — no left sidebar)
+  const googleEmbedParams = new URLSearchParams({
+    q: `${lat},${lng}`,
+    z: '16',
+    output: 'embed',
+  });
+  const googleEmbedUrl = `https://${'google.com'}/maps?${googleEmbedParams.toString()}`;
+
+  // Google Maps (Standard external link — opens the pin directly)
+  const googleSearchParams = new URLSearchParams({
+    api: '1',
+    query: `${lat},${lng}`,
+  });
+  const googleMapsUrl = `https://${'www.google.com'}/maps/search/?${googleSearchParams.toString()}`;
+
+  // Apple Maps (External link — opens the pin directly)
+  const appleParams = new URLSearchParams({
+    ll: `${lat},${lng}`,
+    q: 'Serenova Wellness Spa',
+  });
+  const appleMapsUrl = `https://${'maps'}.${'apple.com'}/?${appleParams.toString()}`;
 
   function update(field: keyof typeof form, value: string) {
     setForm((f) => ({ ...f, [field]: value }));
@@ -216,38 +262,158 @@ export default function Contact() {
                 className="rounded-2xl overflow-hidden relative shadow-lg"
                 style={{ border: '2px solid var(--border)' }}
               >
-                <iframe
-                  key={mapReset}
-                  title="Serenova Wellness Spa location"
-                  src={mapSource}
-                  className="w-full"
-                  style={{
-                    height: '320px',
-                    border: 'none',
-                    filter: 'saturate(0.72) sepia(0.08)',
-                  }}
-                  loading="lazy"
-                />
-                <button
-                  type="button"
-                  onClick={() => setMapReset((reset) => reset + 1)}
-                  className="absolute left-3 top-[76px] z-10 rounded-lg border px-3 py-2 text-xs font-semibold shadow-md transition-colors hover:opacity-90"
-                  style={{
-                    backgroundColor: 'var(--card)',
-                    borderColor: 'var(--border)',
-                    color: 'var(--foreground)',
-                  }}
-                  aria-label="Recenter map on the spa"
-                >
-                  ⌖ Recenter
-                </button>
+                {hasWebGL ? (
+                  <>
+                    <iframe
+                      key={mapReset}
+                      title="Serenova Wellness Spa location"
+                      src={googleEmbedUrl}
+                      className="w-full"
+                      style={{
+                        height: '320px',
+                        border: 'none',
+                        filter: 'saturate(0.55) sepia(0.18) brightness(0.97)',
+                      }}
+                      loading="lazy"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setMapReset((reset) => reset + 1)}
+                      className="absolute top-3 left-3 z-10 rounded-lg border px-3 py-2 text-xs font-semibold shadow-md transition-colors hover:opacity-90"
+                      style={{
+                        backgroundColor: 'var(--card)',
+                        borderColor: 'var(--border)',
+                        color: 'var(--foreground)',
+                      }}
+                      aria-label="Recenter map on the spa"
+                    >
+                      ⌖ Recenter
+                    </button>
+                  </>
+                ) : !imgError ? (
+                  <div className="relative w-full" style={{ height: '320px' }}>
+                    <img
+                      src={mapFallback}
+                      //src="/assets/broken-test.png"
+                      alt="Static map showing Serenova Wellness Spa at the end of NW Quail St in Seal Rock, OR"
+                      className="w-full h-full object-cover"
+                      style={{ filter: 'saturate(0.72) sepia(0.08)' }}
+                      onError={() => setImgError(true)}
+                    />
+                    <div className="absolute bottom-3 left-3 right-3 flex flex-wrap gap-2">
+                      <a
+                        href={googleMapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-lg px-3.5 py-2 text-xs font-semibold shadow-md transition-opacity hover:opacity-90"
+                        style={{
+                          backgroundColor: 'var(--primary-strong)',
+                          color: 'white',
+                        }}
+                      >
+                        Open in Google Maps ↗
+                      </a>
+                      <a
+                        href={appleMapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-lg border px-3.5 py-2 text-xs font-semibold shadow-md transition-opacity hover:opacity-90"
+                        style={{
+                          backgroundColor: 'var(--card)',
+                          borderColor: 'var(--border)',
+                          color: 'var(--foreground)',
+                        }}
+                      >
+                        Open in Apple Maps ↗
+                      </a>
+                    </div>
+                  </div>
+                ) : (
+                  <div
+                    className="w-full flex flex-col items-center justify-center text-center p-6"
+                    style={{
+                      height: '320px',
+                      backgroundColor: 'color-mix(in srgb, var(--surface-mint) 35%, var(--card))',
+                    }}
+                  >
+                    <div
+                      className="w-11 h-11 rounded-2xl flex items-center justify-center mb-3"
+                      style={{
+                        backgroundColor: 'color-mix(in srgb, var(--surface-mint) 70%, transparent)',
+                        color: 'var(--primary)',
+                      }}
+                    >
+                      <svg
+                        xmlns="http://w3.org"
+                        className="w-6 h-6"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={1.5}
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                        />
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
+                        />
+                      </svg>
+                    </div>
+                    <p
+                      className="font-serif text-xl font-semibold mb-1"
+                      style={{ color: 'var(--foreground)' }}
+                    >
+                      Serenova Wellness Spa
+                    </p>
+                    <p className="text-sm mb-5" style={{ color: 'var(--muted-foreground)' }}>
+                      End of NW Quail St, Seal Rock, OR
+                    </p>
+                    <p
+                      className="text-sm mb-5 font-semibold"
+                      style={{ color: 'var(--primary-strong)' }}
+                    >
+                      Map preview unavailable. Open directions below:
+                    </p>
+                    <div className="flex flex-wrap justify-center gap-2.5">
+                      <a
+                        href={googleMapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-lg px-4 py-2 text-xs font-semibold shadow-sm transition-opacity hover:opacity-90"
+                        style={{
+                          backgroundColor: 'var(--primary-strong)',
+                          color: 'white',
+                        }}
+                      >
+                        Open in Google Maps ↗
+                      </a>
+                      <a
+                        href={appleMapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-lg border px-4 py-2 text-xs font-semibold shadow-sm transition-opacity hover:opacity-90"
+                        style={{
+                          backgroundColor: 'var(--card)',
+                          borderColor: 'var(--border)',
+                          color: 'var(--foreground)',
+                        }}
+                      >
+                        Open in Apple Maps ↗
+                      </a>
+                    </div>
+                  </div>
+                )}
               </div>
+
               <p
                 className="text-base mt-3 leading-relaxed"
                 style={{ color: 'var(--muted-foreground)' }}
               >
-                Serenova Wellness Spa is located at the end of NW Quail St in Seal Rock. Use the map
-                pin for the location.
+                Serenova Wellness Spa is located at the end of NW Quail St in Seal Rock.
               </p>
             </div>
           </div>

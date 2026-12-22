@@ -55,11 +55,11 @@
   --surface-raised: #faf8f3; /* Soft Alabaster */
 
   /* Pre-computed tints */
-  --tint-mint-soft: color-mix(in srgb, var(--surface-mint) 22%, var(--background));
-  --tint-mint-border: color-mix(in srgb, var(--surface-mint) 55%, var(--border));
-  --tint-lilac-soft: color-mix(in srgb, var(--surface-lilac) 35%, var(--background));
-  --tint-lilac-border: color-mix(in srgb, var(--surface-lilac) 65%, var(--border));
-  --tint-blue-soft: color-mix(in srgb, var(--surface-blue) 30%, var(--background));
+  --tint-mint-soft: #e2e4d7;
+  --tint-mint-border: #b7bda8;
+  --tint-lilac-soft: #efeadb;
+  --tint-lilac-border: #ded5c0;
+  --tint-blue-soft: #e2e4e3;
 }
 
 /* Global - Base & Reset */
@@ -80,6 +80,11 @@ body {
 }
 *::-webkit-scrollbar {
   display: none;
+}
+
+a:hover,
+button[type='button'] {
+  cursor: pointer;
 }
 
 /* Shared - Layout & Surfaces */
