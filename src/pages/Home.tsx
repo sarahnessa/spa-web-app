@@ -1,16 +1,11 @@
 import { Link } from 'react-router';
 import { Helmet } from 'react-helmet-async';
 import { BlobBlue, BlobGreen, BlobLilac, BlobSmall } from '../components/Blobs';
-import heroCollage from '../assets/Serenova-hero-collage.jpg';
+import heroCollage from '../assets/Serenova-hero-collage.webp';
 
 function IconHerbalWrap() {
   return (
-    <svg
-      viewBox="0 0 80 56"
-      xmlns="http://w3.org"
-      className="w-[6.5rem] h-[4.5rem]"
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 80 56" className="w-[6.5rem] h-[4.5rem]" aria-hidden="true">
       <path
         d="M8,36 Q6,20,20,14 Q34,8,48,16 Q62,10,70,22 Q78,34,66,42 Q54,50,38,48 Q22,50,12,44 Q6,40,8,36Z"
         fill="#F4F1E8"
@@ -314,6 +309,8 @@ export default function Home() {
                   height={1152}
                   alt="Botanical forest spa collage featuring lush moss, steaming hot springs, and an outdoor soaking tub"
                   className="home-hero__image"
+                  fetchPriority="high"
+                  loading="eager"
                 />
               </div>
             </div>

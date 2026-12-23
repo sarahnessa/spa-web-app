@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { BlobGreen, BlobLilac, BlobBlue } from '../components/Blobs';
 import { Helmet } from 'react-helmet-async';
-import mapFallback from '../assets/seal-rock-map-fallback.png';
+import mapFallback from '../assets/seal-rock-map-fallback.webp';
 
 function useWebGLSupport() {
   const [supported, setSupported] = useState(true);
@@ -252,12 +252,12 @@ export default function Contact() {
 
             {/* Right: map */}
             <div>
-              <h3
+              <h2
                 className="font-serif text-3xl font-semibold mb-6"
                 style={{ color: 'var(--foreground)' }}
               >
                 Directions
-              </h3>
+              </h2>
               <div
                 className="rounded-2xl overflow-hidden relative shadow-lg"
                 style={{ border: '2px solid var(--border)' }}
@@ -291,7 +291,6 @@ export default function Contact() {
                         aria-label="Open Serenova Wellness Spa pin in Google Maps"
                       >
                         <svg
-                          xmlns="http://w3.org"
                           className="h-3.5 w-3.5 flex-shrink-0"
                           fill="none"
                           viewBox="0 0 24 24"
@@ -315,10 +314,14 @@ export default function Contact() {
                     </div>
                   </>
                 ) : !imgError ? (
-                  <div className="relative w-full" style={{ height: '320px' }}>
+                  <div className="relative w-full h-[260px] sm:h-[320px]">
                     <img
                       src={mapFallback}
                       //src="/assets/broken-test.png"
+                      width={900}
+                      height={600}
+                      loading="lazy"
+                      decoding="async"
                       alt="Static map showing Serenova Wellness Spa at the end of NW Quail St in Seal Rock, OR"
                       className="w-full h-full object-cover"
                       style={{ filter: 'saturate(0.72) sepia(0.08)' }}
@@ -368,7 +371,6 @@ export default function Contact() {
                       }}
                     >
                       <svg
-                        xmlns="http://w3.org"
                         className="w-6 h-6"
                         fill="none"
                         viewBox="0 0 24 24"

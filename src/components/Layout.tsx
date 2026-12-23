@@ -1,4 +1,4 @@
-import { Link, useLocation, Outlet, ScrollRestoration } from 'react-router';
+import { Link, useLocation, Outlet, ScrollRestoration, useNavigation } from 'react-router';
 import { useEffect, useRef, useState } from 'react';
 import { BlobSmall } from './Blobs';
 
@@ -15,6 +15,9 @@ export default function Layout() {
   const isHome = pathname === '/';
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  const navigation = useNavigation();
+  const isLoading = navigation.state === 'loading';
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -150,8 +153,26 @@ export default function Layout() {
         )}
       </header>
 
-      <main className="flex-1">
-        <Outlet />
+      <main style={{ flex: 1 }}>
+        {isLoading ? (
+          <div
+            role="status"
+            aria-label="Loading page"
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '0.75rem',
+              padding: '4rem 1rem',
+            }}
+          >
+            <div className="page-spinner" />
+            <span>Loading...</span>
+          </div>
+        ) : (
+          <Outlet />
+        )}
       </main>
 
       <footer style={{ backgroundColor: 'var(--card)', borderTop: '1px solid var(--border)' }}>

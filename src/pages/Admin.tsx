@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
+import { Helmet } from 'react-helmet-async';
 import { EditorContent, useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 
@@ -267,573 +268,593 @@ export default function Admin() {
   }, [mobileOpen]);
 
   return (
-    <div className="min-h-screen bg-[#f4f1e8] text-[#202808] md:flex">
-      {mobileOpen && (
+    <>
+      <Helmet>
+        <title>Gallery | Serenova Spa</title>
+        <meta name="description" content="Serenova Spa - Admin Dashboard" />
+        <meta property="og:title" content="Admin | Serenova Spa" />
+        <meta property="og:type" content="website" />
+        <meta name="robots" content="noindex" />
+      </Helmet>
+
+      <div className="min-h-screen bg-[#f4f1e8] text-[#202808] md:flex">
+        {mobileOpen && (
+          <div
+            aria-hidden="true"
+            onClick={() => setMobileOpen(false)}
+            className="fixed inset-0 z-40 bg-[#202808]/30 md:hidden"
+          />
+        )}
         <div
-          aria-hidden="true"
-          onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 z-40 bg-[#202808]/30 md:hidden"
-        />
-      )}
-      <div
-        id="admin-navigation"
-        ref={drawerRef}
-        role={mobileOpen ? 'dialog' : undefined}
-        aria-modal={mobileOpen || undefined}
-        aria-label={mobileOpen ? 'Admin navigation' : undefined}
-        className={`fixed inset-y-0 left-0 z-50 w-[252px] flex-col border-r border-[#cfc7b8] bg-surface-raised px-5 py-6 transition-transform md:static md:flex md:translate-x-0 ${mobileOpen ? 'flex translate-x-0' : 'hidden md:flex md:translate-x-0'}`}
-      >
-        <button
-          type="button"
-          onClick={() => {
-            setMobileOpen(false);
-            menuTriggerRef.current?.focus();
-          }}
-          className="mb-4 self-end rounded-lg px-3 py-2 text-sm font-semibold text-[#2e4a34] md:hidden"
+          id="admin-navigation"
+          ref={drawerRef}
+          role={mobileOpen ? 'dialog' : undefined}
+          aria-modal={mobileOpen || undefined}
+          aria-label={mobileOpen ? 'Admin navigation' : undefined}
+          className={`fixed inset-y-0 left-0 z-50 w-[252px] flex-col border-r border-[#cfc7b8] bg-surface-raised px-5 py-6 transition-transform md:static md:flex md:translate-x-0 ${mobileOpen ? 'flex translate-x-0' : 'hidden md:flex md:translate-x-0'}`}
         >
-          Close navigation
-        </button>
-        <Link to="/" className="mb-9 flex items-center gap-3 px-2">
-          <span className="flex h-10 w-10 items-center justify-center rounded-[15px] bg-[#6b7f5b] font-serif text-xl text-white">
-            S
-          </span>
-          <span>
-            <span className="block font-serif text-lg font-semibold leading-5">Serenova</span>
-            <span className="text-[10px] font-semibold uppercase tracking-[.2em] text-[#5c5749]">
-              Wellness Spa
-            </span>
-          </span>
-        </Link>
-        <div className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[.18em] text-[#7a7364]">
-          Workspace
-        </div>
-        <nav className="space-y-1">
-          {navItems.map(({ label, icon }) => (
-            <button
-              key={label}
-              type="button"
-              onClick={() => {
-                setActiveNav(label);
-                setMobileOpen(false);
-                if (label === 'Treatments')
-                  document
-                    .getElementById('treatment-editor')
-                    ?.scrollIntoView({ behavior: 'smooth' });
-                else if (label !== 'Overview') feedback(`${label} view is coming soon`);
-              }}
-              className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13px] font-semibold transition-colors ${activeNav === label ? 'bg-[#a4b49a]/28 text-[#2e4a34]' : 'text-[#5c5749] hover:bg-[#e5dfd3]/70'}`}
-            >
-              <Icon name={icon} />
-              {label}
-              {label === 'Appointments' && (
-                <span className="ml-auto rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-[#33432b]">
-                  8
-                </span>
-              )}
-            </button>
-          ))}
-        </nav>
-        <div className="mb-2 mt-8 px-3 text-[10px] font-bold uppercase tracking-[.18em] text-[#7a7364]">
-          Preferences
-        </div>
-        <button
-          type="button"
-          onClick={() => feedback('Settings are coming soon')}
-          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold text-[#5c5749] hover:bg-[#e5dfd3]/70"
-        >
-          <Icon name="settings" />
-          Settings
-        </button>
-        <div className="mt-auto rounded-2xl border border-[#cfc7b8] bg-[#f4f1e8] p-4">
-          <div className="mb-2 flex items-center justify-between">
-            <span className="text-xs font-bold">Need a hand?</span>
-            <span className="h-2 w-2 rounded-full bg-[#6b7f5b]" />
-          </div>
-          <p className="mb-3 text-[11px] leading-relaxed text-[#5c5749]">
-            Our team is here to help your sanctuary thrive.
-          </p>
           <button
             type="button"
-            onClick={() => feedback('Support team notified')}
-            className="text-xs font-bold text-[#2e4a34]"
+            onClick={() => {
+              setMobileOpen(false);
+              menuTriggerRef.current?.focus();
+            }}
+            className="mb-4 self-end rounded-lg px-3 py-2 text-sm font-semibold text-[#2e4a34] md:hidden"
           >
-            Contact support <span aria-hidden="true">↗</span>
+            Close navigation
+          </button>
+          <Link to="/" className="mb-9 flex items-center gap-3 px-2">
+            <span className="flex h-10 w-10 items-center justify-center rounded-[15px] bg-[#6b7f5b] font-serif text-xl text-white">
+              S
+            </span>
+            <span>
+              <span className="block font-serif text-lg font-semibold leading-5">Serenova</span>
+              <span className="text-[10px] font-semibold uppercase tracking-[.2em] text-[#5c5749]">
+                Wellness Spa
+              </span>
+            </span>
+          </Link>
+          <div className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[.18em] text-[#5c5749]">
+            Workspace
+          </div>
+          <nav className="space-y-1">
+            {navItems.map(({ label, icon }) => (
+              <button
+                key={label}
+                type="button"
+                onClick={() => {
+                  setActiveNav(label);
+                  setMobileOpen(false);
+                  if (label === 'Treatments')
+                    document
+                      .getElementById('treatment-editor')
+                      ?.scrollIntoView({ behavior: 'smooth' });
+                  else if (label !== 'Overview') feedback(`${label} view is coming soon`);
+                }}
+                className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13px] font-semibold transition-colors ${activeNav === label ? 'bg-[#a4b49a]/28 text-[#2e4a34]' : 'text-[#5c5749] hover:bg-[#e5dfd3]/70'}`}
+              >
+                <Icon name={icon} />
+                {label}
+                {label === 'Appointments' && (
+                  <span className="ml-auto rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-[#33432b]">
+                    8
+                  </span>
+                )}
+              </button>
+            ))}
+          </nav>
+          <div className="mb-2 mt-8 px-3 text-[10px] font-bold uppercase tracking-[.18em] text-[#5c5749]">
+            Preferences
+          </div>
+          <button
+            type="button"
+            onClick={() => feedback('Settings are coming soon')}
+            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold text-[#5c5749] hover:bg-[#e5dfd3]/70"
+          >
+            <Icon name="settings" />
+            Settings
+          </button>
+          <div className="mt-auto rounded-2xl border border-[#cfc7b8] bg-[#f4f1e8] p-4">
+            <div className="mb-2 flex items-center justify-between">
+              <span className="text-xs font-bold">Need a hand?</span>
+              <span className="h-2 w-2 rounded-full bg-[#6b7f5b]" />
+            </div>
+            <p className="mb-3 text-[11px] leading-relaxed text-[#5c5749]">
+              Our team is here to help your sanctuary thrive.
+            </p>
+            <button
+              type="button"
+              onClick={() => feedback('Support team notified')}
+              className="text-xs font-bold text-[#2e4a34]"
+            >
+              Contact support <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <button
+            type="button"
+            onClick={() => feedback('You are all caught up')}
+            className="mt-4 flex items-center gap-3 border-t border-[#cfc7b8]/75 px-2 pt-4 text-left"
+          >
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e6dcc4] text-xs font-bold text-[#202808]">
+              SC
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-xs font-bold">Sarah Chen</span>
+              <span className="block text-[10px] text-[#5c5749]">Spa administrator</span>
+            </span>
+            <Icon name="more" size={16} />
           </button>
         </div>
-        <button
-          type="button"
-          onClick={() => feedback('You are all caught up')}
-          className="mt-4 flex items-center gap-3 border-t border-[#cfc7b8]/75 px-2 pt-4 text-left"
-        >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e6dcc4] text-xs font-bold text-[#202808]">
-            SC
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-xs font-bold">Sarah Chen</span>
-            <span className="block text-[10px] text-[#5c5749]">Spa administrator</span>
-          </span>
-          <Icon name="more" size={16} />
-        </button>
-      </div>
 
-      <main inert={mobileOpen} className="min-w-0 flex-1">
-        <header className="sticky top-0 z-30 flex h-[72px] items-center justify-between border-b border-[#cfc7b8] bg-[#f4f1e8]/95 px-5 backdrop-blur md:px-9">
-          <div className="flex items-center gap-3">
-            <button
-              ref={menuTriggerRef}
-              type="button"
-              onClick={() => setMobileOpen(true)}
-              aria-expanded={mobileOpen}
-              aria-controls="admin-navigation"
-              aria-label="Open navigation"
-              className="rounded-lg p-2 text-[#5c5749] hover:bg-[#e5dfd3] md:hidden"
-            >
-              <span className="block h-0.5 w-5 bg-current" />
-              <span className="mt-1 block h-0.5 w-5 bg-current" />
-              <span className="mt-1 block h-0.5 w-5 bg-current" />
-            </button>
-            <div className="hidden text-xs text-[#7a7364] sm:block">
-              Serenova <span className="px-1.5">/</span>
-              <span className="font-semibold text-[#202808]">{activeNav}</span>
-            </div>
-            <span className="font-serif text-lg font-semibold sm:hidden">{activeNav}</span>
-          </div>
-          <div className="flex items-center gap-2 sm:gap-4">
-            <label className="hidden h-10 w-56 items-center gap-2 rounded-xl border border-[#cfc7b8] bg-surface-raised px-3 text-[#5c5749] md:flex">
-              <Icon name="search" size={16} />
-              <input
-                aria-label="Search all admin records"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search anything..."
-                className="w-full bg-transparent text-xs text-[#202808] outline-none placeholder:text-[#7a7364]"
-              />
-              <kbd className="rounded border border-[#cfc7b8] px-1 text-[9px]">⌘ K</kbd>
-            </label>
-            <button
-              type="button"
-              onClick={() => feedback('You’re all caught up!')}
-              className="relative rounded-xl p-2.5 text-[#5c5749] hover:bg-[#e5dfd3]"
-              aria-label="Notifications"
-            >
-              <Icon name="bell" />
-              <span className="absolute right-2 top-2 h-2 w-2 rounded-full border-2 border-[#f4f1e8] bg-[#c4866d]" />
-            </button>
-            <span className="hidden h-8 w-px bg-[#cfc7b8] sm:block" />
-            <div className="hidden items-center gap-2.5 sm:flex">
-              <span className="text-right">
-                <span className="mt-2 block text-xs font-bold">Sarah Chen</span>
-                <span className="mb-3 block text-[10px] text-[#5c5749]">Administrator</span>
-              </span>
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e6dcc4] text-xs font-bold text-[#202808]">
-                SC
-              </span>
-            </div>
-          </div>
-        </header>
-
-        <div className="mx-auto max-w-[1400px] px-5 py-7 md:px-9 md:py-9">
-          <div className="mb-7 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-            <div>
-              <p className="mb-1 text-xs font-semibold tracking-wide text-[#5c5749]">
-                {today} <span className="px-1">·</span> Welcome back, Sarah
-              </p>
-              <h1 className="font-serif text-[32px] font-medium leading-tight tracking-[-.03em] md:text-[38px]">
-                Your sanctuary at a glance
-              </h1>
-              <p className="mt-2 text-sm text-[#5c5749]">
-                Here’s what’s happening at Serenova today.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => feedback('New appointment form opened')}
-              className="inline-flex w-fit items-center gap-2 rounded-xl bg-[#33432b] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#2e4a34]"
-            >
-              <Icon name="plus" size={16} /> New appointment
-            </button>
-          </div>
-
-          <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <Metric
-              label="Today’s appointments"
-              value="24"
-              change="12%"
-              detail="vs. yesterday"
-              icon="calendar"
-              tint="var(--surface-mint)"
-              tone="#2e4a34"
-            />
-            <Metric
-              label="Revenue this month"
-              value="$18,420"
-              change="8.2%"
-              detail="vs. last month"
-              icon="chart"
-              tint="var(--surface-lilac)"
-              tone="#5c5749"
-            />
-            <Metric
-              label="Active clients"
-              value="1,284"
-              change="4.6%"
-              detail="vs. last month"
-              icon="users"
-              tint="var(--surface-peach)"
-              tone="#7a4533"
-            />
-            <Metric
-              label="Average rating"
-              value="4.9"
-              change="0.3"
-              detail="from 186 reviews"
-              icon="leaf"
-              tint="var(--surface-blue)"
-              tone="#23303d"
-            />
-          </section>
-
-          <section className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.65fr)_minmax(280px,.85fr)]">
-            <div className="rounded-2xl border border-[#cfc7b8] bg-surface-raised p-5 md:p-6">
-              <div className="mb-5 flex items-start justify-between">
-                <div>
-                  <h2 className="font-serif text-lg font-semibold">Revenue overview</h2>
-                  <p className="mt-1 text-xs text-[#5c5749]">A gentle upward trend this season</p>
-                </div>
-                <select
-                  aria-label="Revenue range"
-                  className="rounded-lg border border-[#cfc7b8] bg-surface-raised px-2.5 py-2 text-[11px] font-semibold text-[#5c5749] outline-none"
-                >
-                  <option>Last 7 days</option>
-                  <option>Last 30 days</option>
-                  <option>This year</option>
-                </select>
+        <main inert={mobileOpen} className="min-w-0 flex-1">
+          <header className="sticky top-0 z-30 flex h-[72px] items-center justify-between border-b border-[#cfc7b8] bg-[#f4f1e8]/95 px-5 backdrop-blur md:px-9">
+            <div className="flex items-center gap-3">
+              <button
+                ref={menuTriggerRef}
+                type="button"
+                onClick={() => setMobileOpen(true)}
+                aria-expanded={mobileOpen}
+                aria-controls="admin-navigation"
+                aria-label="Open navigation"
+                className="rounded-lg p-2 text-[#5c5749] hover:bg-[#e5dfd3] md:hidden"
+              >
+                <span className="block h-0.5 w-5 bg-current" />
+                <span className="mt-1 block h-0.5 w-5 bg-current" />
+                <span className="mt-1 block h-0.5 w-5 bg-current" />
+              </button>
+              <div className="hidden text-xs text-[#5c5749] sm:block">
+                Serenova <span className="px-1.5">/</span>
+                <span className="font-semibold text-[#202808]">{activeNav}</span>
               </div>
-              <div className="mb-3 flex items-end gap-2">
-                <span className="font-serif text-3xl font-medium">$6,840</span>
-                <span className="mb-1 flex items-center gap-1 rounded-full bg-[#a4b49a]/35 px-2 py-1 text-[10px] font-bold text-[#2e4a34]">
-                  <Icon name="arrow" size={11} /> 12.8%
+              <span className="font-serif text-lg font-semibold sm:hidden">{activeNav}</span>
+            </div>
+            <div className="flex items-center gap-2 sm:gap-4">
+              <label className="hidden h-10 w-56 items-center gap-2 rounded-xl border border-[#cfc7b8] bg-surface-raised px-3 text-[#5c5749] md:flex">
+                <Icon name="search" size={16} />
+                <input
+                  aria-label="Search all admin records"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search anything..."
+                  className="w-full bg-transparent text-xs text-[#202808] outline-none placeholder:text-[#5c5749]"
+                />
+                <kbd className="rounded border border-[#cfc7b8] px-1 text-[9px]">⌘ K</kbd>
+              </label>
+              <button
+                type="button"
+                onClick={() => feedback('You’re all caught up!')}
+                className="relative rounded-xl p-2.5 text-[#5c5749] hover:bg-[#e5dfd3]"
+                aria-label="Notifications"
+              >
+                <Icon name="bell" />
+                <span className="absolute right-2 top-2 h-2 w-2 rounded-full border-2 border-[#f4f1e8] bg-[#c4866d]" />
+              </button>
+              <span className="hidden h-8 w-px bg-[#cfc7b8] sm:block" />
+              <div className="hidden items-center gap-2.5 sm:flex">
+                <span className="text-right">
+                  <span className="mt-2 block text-xs font-bold">Sarah Chen</span>
+                  <span className="mb-3 block text-[10px] text-[#5c5749]">Administrator</span>
+                </span>
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e6dcc4] text-xs font-bold text-[#202808]">
+                  SC
                 </span>
               </div>
-              <div className="relative h-[190px] w-full">
-                <div className="absolute inset-0 flex flex-col justify-between pb-7">
-                  <div className="border-t border-dashed border-[#e5dfd3]" />
-                  <div className="border-t border-dashed border-[#e5dfd3]" />
-                  <div className="border-t border-dashed border-[#e5dfd3]" />
-                  <div className="border-t border-dashed border-[#e5dfd3]" />
+            </div>
+          </header>
+
+          <div className="mx-auto max-w-[1400px] px-5 py-7 md:px-9 md:py-9">
+            <div className="mb-7 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+              <div>
+                <p className="mb-1 text-xs font-semibold tracking-wide text-[#5c5749]">
+                  {today} <span className="px-1">·</span> Welcome back, Sarah
+                </p>
+                <h1 className="font-serif text-[32px] font-medium leading-tight tracking-[-.03em] md:text-[38px]">
+                  Your sanctuary at a glance
+                </h1>
+                <p className="mt-2 text-sm text-[#5c5749]">
+                  Here’s what’s happening at Serenova today.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => feedback('New appointment form opened')}
+                className="inline-flex w-fit items-center gap-2 rounded-xl bg-[#33432b] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#2e4a34]"
+              >
+                <Icon name="plus" size={16} /> New appointment
+              </button>
+            </div>
+
+            <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              <Metric
+                label="Today’s appointments"
+                value="24"
+                change="12%"
+                detail="vs. yesterday"
+                icon="calendar"
+                tint="var(--surface-mint)"
+                tone="#2e4a34"
+              />
+              <Metric
+                label="Revenue this month"
+                value="$18,420"
+                change="8.2%"
+                detail="vs. last month"
+                icon="chart"
+                tint="var(--surface-lilac)"
+                tone="#5c5749"
+              />
+              <Metric
+                label="Active clients"
+                value="1,284"
+                change="4.6%"
+                detail="vs. last month"
+                icon="users"
+                tint="var(--surface-peach)"
+                tone="#7a4533"
+              />
+              <Metric
+                label="Average rating"
+                value="4.9"
+                change="0.3"
+                detail="from 186 reviews"
+                icon="leaf"
+                tint="var(--surface-blue)"
+                tone="#23303d"
+              />
+            </section>
+
+            <section className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.65fr)_minmax(280px,.85fr)]">
+              <div className="rounded-2xl border border-[#cfc7b8] bg-surface-raised p-5 md:p-6">
+                <div className="mb-5 flex items-start justify-between">
+                  <div>
+                    <h2 className="font-serif text-lg font-semibold">Revenue overview</h2>
+                    <p className="mt-1 text-xs text-[#5c5749]">A gentle upward trend this season</p>
+                  </div>
+                  <select
+                    aria-label="Revenue range"
+                    className="rounded-lg border border-[#cfc7b8] bg-surface-raised px-2.5 py-2 text-[11px] font-semibold text-[#5c5749] outline-none"
+                  >
+                    <option>Last 7 days</option>
+                    <option>Last 30 days</option>
+                    <option>This year</option>
+                  </select>
                 </div>
-                <div className="absolute inset-0 bottom-7 flex items-end justify-between px-1">
-                  <Bars values={[42, 58, 48, 72, 57, 86, 68]} />
+                <div className="mb-3 flex items-end gap-2">
+                  <span className="font-serif text-3xl font-medium">$6,840</span>
+                  <span className="mb-1 flex items-center gap-1 rounded-full bg-[#a4b49a]/35 px-2 py-1 text-[10px] font-bold text-[#2e4a34]">
+                    <Icon name="arrow" size={11} /> 12.8%
+                  </span>
                 </div>
-                <div className="absolute inset-x-0 bottom-0 flex justify-between px-1 text-[10px] text-[#7a7364]">
-                  <span>Mon</span>
-                  <span>Tue</span>
-                  <span>Wed</span>
-                  <span>Thu</span>
-                  <span>Fri</span>
-                  <span>Sat</span>
-                  <span>Sun</span>
+                <div className="relative h-[190px] w-full">
+                  <div className="absolute inset-0 flex flex-col justify-between pb-7">
+                    <div className="border-t border-dashed border-[#e5dfd3]" />
+                    <div className="border-t border-dashed border-[#e5dfd3]" />
+                    <div className="border-t border-dashed border-[#e5dfd3]" />
+                    <div className="border-t border-dashed border-[#e5dfd3]" />
+                  </div>
+                  <div className="absolute inset-0 bottom-7 flex items-end justify-between px-1">
+                    <Bars values={[42, 58, 48, 72, 57, 86, 68]} />
+                  </div>
+                  <div className="absolute inset-x-0 bottom-0 flex justify-between px-1 text-[10px] text-[#5c5749]">
+                    <span>Mon</span>
+                    <span>Tue</span>
+                    <span>Wed</span>
+                    <span>Thu</span>
+                    <span>Fri</span>
+                    <span>Sat</span>
+                    <span>Sun</span>
+                  </div>
                 </div>
               </div>
-            </div>
-            <div className="flex flex-col rounded-2xl border border-[#cfc7b8] bg-surface-raised p-5 md:p-6">
-              <div className="mb-4 flex items-center justify-between">
-                <div>
-                  <h2 className="font-serif text-lg font-semibold">Today’s schedule</h2>
-                  <p className="mt-1 text-xs text-[#5c5749]">Tuesday, September 23</p>
+              <div className="flex flex-col rounded-2xl border border-[#cfc7b8] bg-surface-raised p-5 md:p-6">
+                <div className="mb-4 flex items-center justify-between">
+                  <div>
+                    <h2 className="font-serif text-lg font-semibold">Today’s schedule</h2>
+                    <p className="mt-1 text-xs text-[#5c5749]">Tuesday, September 23</p>
+                  </div>
+                  <button
+                    onClick={() => setActiveNav('Appointments')}
+                    className="rounded-lg p-1.5 text-[#5c5749] hover:bg-[#e5dfd3]/70"
+                    aria-label="More schedule options"
+                  >
+                    <Icon name="more" />
+                  </button>
+                </div>
+                <div className="mb-4 flex items-center gap-2 text-[11px] font-semibold text-[#5c5749]">
+                  <span className="h-2 w-2 rounded-full bg-[#6b7f5b]" /> 8 sessions scheduled{' '}
+                  <span className="text-[#cfc7b8]">·</span>{' '}
+                  <span className="font-normal text-[#5c5749]">5 remaining</span>
+                </div>
+                <div className="relative flex-1 space-y-0">
+                  {[
+                    ['09:00', 'Deep tissue massage', 'Olivia Rhye · Maya'],
+                    ['10:30', 'Botanical facial', 'Phoenix Baker · Sophie'],
+                    ['11:00', 'Aromatherapy ritual', 'Lana Steiner · Maya'],
+                    ['01:30', 'Hot stone therapy', 'Demi Wilkinson · Noah'],
+                  ].map(([time, title, meta], i) => (
+                    <div key={time} className="flex min-h-[61px] gap-3">
+                      <span className="w-11 pt-1 text-[10px] font-semibold text-[#5c5749]">
+                        {time}
+                      </span>
+                      <div
+                        className={`relative flex-1 border-l pl-3 ${i < 3 ? 'border-[#cfc7b8]' : 'border-transparent'}`}
+                      >
+                        <span className="absolute -left-[4px] top-[5px] h-[7px] w-[7px] rounded-full bg-[#6b7f5b] ring-2 ring-surface-raised" />
+                        <p className="text-xs font-bold leading-tight">{title}</p>
+                        <p className="mt-1 text-[10px] text-[#5c5749]">{meta}</p>
+                      </div>
+                    </div>
+                  ))}
                 </div>
                 <button
                   onClick={() => setActiveNav('Appointments')}
-                  className="rounded-lg p-1.5 text-[#5c5749] hover:bg-[#e5dfd3]/70"
-                  aria-label="More schedule options"
+                  className="mt-2 flex items-center justify-center gap-1 border-t border-[#e5dfd3] pt-3 text-[11px] font-bold text-[#2e4a34]"
                 >
-                  <Icon name="more" />
+                  View full schedule <Icon name="chevron" size={14} />
                 </button>
               </div>
-              <div className="mb-4 flex items-center gap-2 text-[11px] font-semibold text-[#5c5749]">
-                <span className="h-2 w-2 rounded-full bg-[#6b7f5b]" /> 8 sessions scheduled{' '}
-                <span className="text-[#cfc7b8]">·</span>{' '}
-                <span className="font-normal text-[#7a7364]">5 remaining</span>
-              </div>
-              <div className="relative flex-1 space-y-0">
-                {[
-                  ['09:00', 'Deep tissue massage', 'Olivia Rhye · Maya'],
-                  ['10:30', 'Botanical facial', 'Phoenix Baker · Sophie'],
-                  ['11:00', 'Aromatherapy ritual', 'Lana Steiner · Maya'],
-                  ['01:30', 'Hot stone therapy', 'Demi Wilkinson · Noah'],
-                ].map(([time, title, meta], i) => (
-                  <div key={time} className="flex min-h-[61px] gap-3">
-                    <span className="w-11 pt-1 text-[10px] font-semibold text-[#5c5749]">
-                      {time}
-                    </span>
-                    <div
-                      className={`relative flex-1 border-l pl-3 ${i < 3 ? 'border-[#cfc7b8]' : 'border-transparent'}`}
-                    >
-                      <span className="absolute -left-[4px] top-[5px] h-[7px] w-[7px] rounded-full bg-[#6b7f5b] ring-2 ring-surface-raised" />
-                      <p className="text-xs font-bold leading-tight">{title}</p>
-                      <p className="mt-1 text-[10px] text-[#5c5749]">{meta}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <button
-                onClick={() => setActiveNav('Appointments')}
-                className="mt-2 flex items-center justify-center gap-1 border-t border-[#e5dfd3] pt-3 text-[11px] font-bold text-[#2e4a34]"
-              >
-                View full schedule <Icon name="chevron" size={14} />
-              </button>
-            </div>
-          </section>
+            </section>
 
-          <section className="mt-5 overflow-hidden rounded-2xl border border-[#cfc7b8] bg-surface-raised">
-            <div className="flex flex-col justify-between gap-4 p-5 md:flex-row md:items-center md:px-6">
-              <div>
-                <h2 className="font-serif text-lg font-semibold">Upcoming appointments</h2>
-                <p className="mt-1 text-xs text-[#5c5749]">A little care, thoughtfully planned.</p>
+            <section className="mt-5 overflow-hidden rounded-2xl border border-[#cfc7b8] bg-surface-raised">
+              <div className="flex flex-col justify-between gap-4 p-5 md:flex-row md:items-center md:px-6">
+                <div>
+                  <h2 className="font-serif text-lg font-semibold">Upcoming appointments</h2>
+                  <p className="mt-1 text-xs text-[#5c5749]">
+                    A little care, thoughtfully planned.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <label className="flex h-9 items-center gap-2 rounded-lg border border-[#cfc7b8] px-2.5 text-[#5c5749] md:hidden">
+                    <Icon name="search" size={15} />
+                    <input
+                      aria-label="Search appointments"
+                      value={search}
+                      onChange={(e) => setSearch(e.target.value)}
+                      placeholder="Search clients"
+                      className="w-32 bg-transparent text-xs outline-none"
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    aria-pressed={activeFilter !== 'All bookings'}
+                    onClick={() =>
+                      setActiveFilter(
+                        activeFilter === 'All bookings' ? 'Confirmed' : 'All bookings',
+                      )
+                    }
+                    className="flex h-9 items-center gap-2 rounded-lg border border-[#cfc7b8] px-3 text-[11px] font-semibold text-[#5c5749] hover:bg-[#f4f1e8]"
+                  >
+                    <Icon name="filter" size={14} />
+                    {activeFilter}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => feedback('Appointment list exported')}
+                    className="h-9 rounded-lg border border-[#cfc7b8] px-3 text-[11px] font-semibold text-[#5c5749] hover:bg-[#f4f1e8]"
+                  >
+                    Export
+                  </button>
+                </div>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <label className="flex h-9 items-center gap-2 rounded-lg border border-[#cfc7b8] px-2.5 text-[#5c5749] md:hidden">
-                  <Icon name="search" size={15} />
-                  <input
-                    aria-label="Search appointments"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search clients"
-                    className="w-32 bg-transparent text-xs outline-none"
-                  />
-                </label>
-                <button
-                  type="button"
-                  aria-pressed={activeFilter !== 'All bookings'}
-                  onClick={() =>
-                    setActiveFilter(activeFilter === 'All bookings' ? 'Confirmed' : 'All bookings')
-                  }
-                  className="flex h-9 items-center gap-2 rounded-lg border border-[#cfc7b8] px-3 text-[11px] font-semibold text-[#5c5749] hover:bg-[#f4f1e8]"
-                >
-                  <Icon name="filter" size={14} />
-                  {activeFilter}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => feedback('Appointment list exported')}
-                  className="h-9 rounded-lg border border-[#cfc7b8] px-3 text-[11px] font-semibold text-[#5c5749] hover:bg-[#f4f1e8]"
-                >
-                  Export
-                </button>
-              </div>
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[700px] border-collapse text-left">
-                <thead>
-                  <tr className="border-y border-[#e5dfd3] bg-[#f4f1e8] text-[10px] font-bold uppercase tracking-[.11em] text-[#5c5749]">
-                    <th className="px-6 py-3 font-semibold">Client</th>
-                    <th className="px-4 py-3 font-semibold">Treatment</th>
-                    <th className="px-4 py-3 font-semibold">Time</th>
-                    <th className="px-4 py-3 font-semibold">Therapist</th>
-                    <th className="px-4 py-3 font-semibold">Status</th>
-                    <th className="px-5 py-3">
-                      <span className="sr-only">Actions</span>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filtered.map((booking) => (
-                    <tr
-                      key={booking.name}
-                      className="border-b border-[#e5dfd3]/80 last:border-0 hover:bg-[#f4f1e8]/50"
-                    >
-                      <td className="px-6 py-3.5">
-                        <div className="flex items-center gap-3">
-                          <span
-                            style={{ backgroundColor: booking.color }}
-                            className="flex h-9 w-9 items-center justify-center rounded-full text-[10px] font-bold text-[#202808]"
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[700px] border-collapse text-left">
+                  <thead>
+                    <tr className="border-y border-[#e5dfd3] bg-[#f4f1e8] text-[10px] font-bold uppercase tracking-[.11em] text-[#5c5749]">
+                      <th className="px-6 py-3 font-semibold">Client</th>
+                      <th className="px-4 py-3 font-semibold">Treatment</th>
+                      <th className="px-4 py-3 font-semibold">Time</th>
+                      <th className="px-4 py-3 font-semibold">Therapist</th>
+                      <th className="px-4 py-3 font-semibold">Status</th>
+                      <th className="px-5 py-3">
+                        <span className="sr-only">Actions</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filtered.map((booking) => (
+                      <tr
+                        key={booking.name}
+                        className="border-b border-[#e5dfd3]/80 last:border-0 hover:bg-[#f4f1e8]/50"
+                      >
+                        <td className="px-6 py-3.5">
+                          <div className="flex items-center gap-3">
+                            <span
+                              style={{ backgroundColor: booking.color }}
+                              className="flex h-9 w-9 items-center justify-center rounded-full text-[10px] font-bold text-[#202808]"
+                            >
+                              {booking.initials}
+                            </span>
+                            <span className="text-xs font-bold">{booking.name}</span>
+                          </div>
+                        </td>
+                        <td className="px-4 py-3.5 text-xs text-[#5c5749]">{booking.service}</td>
+                        <td className="px-4 py-3.5 text-xs font-semibold text-[#202808]">
+                          {booking.time}
+                        </td>
+                        <td className="px-4 py-3.5 text-xs text-[#5c5749]">{booking.staff}</td>
+                        <td className="px-4 py-3.5">
+                          <Status value={booking.status} />
+                        </td>
+                        <td className="px-5 py-3.5 text-right">
+                          <button
+                            onClick={() => feedback(`Options for ${booking.name}`)}
+                            className="rounded-lg p-1.5 text-[#5c5749] hover:bg-[#e5dfd3]/70"
+                            aria-label={`More options for ${booking.name}`}
                           >
-                            {booking.initials}
-                          </span>
-                          <span className="text-xs font-bold">{booking.name}</span>
-                        </div>
-                      </td>
-                      <td className="px-4 py-3.5 text-xs text-[#5c5749]">{booking.service}</td>
-                      <td className="px-4 py-3.5 text-xs font-semibold text-[#202808]">
-                        {booking.time}
-                      </td>
-                      <td className="px-4 py-3.5 text-xs text-[#5c5749]">{booking.staff}</td>
-                      <td className="px-4 py-3.5">
-                        <Status value={booking.status} />
-                      </td>
-                      <td className="px-5 py-3.5 text-right">
-                        <button
-                          onClick={() => feedback(`Options for ${booking.name}`)}
-                          className="rounded-lg p-1.5 text-[#5c5749] hover:bg-[#e5dfd3]/70"
-                          aria-label={`More options for ${booking.name}`}
-                        >
-                          <Icon name="more" size={16} />
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                  {filtered.length === 0 && (
-                    <tr>
-                      <td colSpan={6} className="px-6 py-8 text-center text-xs text-[#5c5749]">
-                        No appointments match your search.
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
-            <div className="flex items-center justify-between border-t border-[#e5dfd3] px-5 py-3.5 md:px-6">
-              <span className="text-[10px] text-[#5c5749]">
-                Showing{' '}
-                <strong className="text-[#202808]">
-                  {filtered.length ? 1 : 0}–{filtered.length}
-                </strong>{' '}
-                of 24 appointments
-              </span>
-              <div className="flex gap-1">
-                <button
-                  aria-label="Previous page"
-                  onClick={() => feedback('You’re viewing the first page')}
-                  className="rounded-lg border border-[#cfc7b8] p-1.5 text-[#5c5749] hover:bg-[#f4f1e8]"
-                >
-                  <Icon name="chevron" size={13} />
-                </button>
-                <button
-                  aria-label="Next page"
-                  onClick={() => feedback('Next appointments loaded')}
-                  className="rounded-lg border border-[#cfc7b8] p-1.5 text-[#5c5749] hover:bg-[#f4f1e8]"
-                >
-                  <Icon name="chevron" size={13} />
-                </button>
+                            <Icon name="more" size={16} />
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                    {filtered.length === 0 && (
+                      <tr>
+                        <td colSpan={6} className="px-6 py-8 text-center text-xs text-[#5c5749]">
+                          No appointments match your search.
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
               </div>
-            </div>
-          </section>
-          <section
-            id="treatment-editor"
-            className="mt-5 scroll-mt-24 overflow-hidden rounded-2xl border border-[#cfc7b8] bg-surface-raised"
-          >
-            <div className="flex flex-col justify-between gap-4 border-b border-[#e5dfd3] p-5 md:flex-row md:items-center md:px-6">
-              <div>
-                <div className="mb-1 flex items-center gap-2">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#a4b49a]/35 text-[#2e4a34]">
-                    <Icon name="leaf" size={15} />
-                  </span>
-                  <span className="text-[10px] font-bold uppercase tracking-[.13em] text-[#5c5749]">
-                    Treatment details
-                  </span>
-                </div>
-                <h2 className="font-serif text-lg font-semibold">Deep tissue massage</h2>
-                <p className="mt-1 text-xs text-[#5c5749]">
-                  Edit the treatment description shown to your clients.
-                </p>
-              </div>
-              <span className="w-fit rounded-full bg-[#a4b49a]/35 px-2.5 py-1 text-[10px] font-bold text-[#2e4a34]">
-                Published
-              </span>
-            </div>
-            <div className="p-4 md:p-6">
-              <div className="overflow-hidden rounded-xl border border-[#cfc7b8] bg-white shadow-[0_2px_10px_rgba(32,40,8,.03)]">
-                <div
-                  role="toolbar"
-                  aria-label="Text formatting"
-                  className="flex flex-wrap items-center gap-1 border-b border-[#e5dfd3] bg-[#faf8f3] p-2"
-                >
-                  <ToolbarButton
-                    label="Heading 2"
-                    active={editor?.isActive('heading', { level: 2 }) ?? false}
-                    onClick={() => editor?.chain().focus().toggleHeading({ level: 2 }).run()}
-                  >
-                    H2
-                  </ToolbarButton>
-                  <ToolbarButton
-                    label="Paragraph"
-                    active={editor?.isActive('paragraph') ?? false}
-                    onClick={() => editor?.chain().focus().setParagraph().run()}
-                  >
-                    ¶
-                  </ToolbarButton>
-                  <span className="mx-1 h-5 w-px bg-[#cfc7b8]" />
-                  <ToolbarButton
-                    label="Bold"
-                    active={editor?.isActive('bold') ?? false}
-                    onClick={() => editor?.chain().focus().toggleBold().run()}
-                  >
-                    <strong>B</strong>
-                  </ToolbarButton>
-                  <ToolbarButton
-                    label="Italic"
-                    active={editor?.isActive('italic') ?? false}
-                    onClick={() => editor?.chain().focus().toggleItalic().run()}
-                  >
-                    <em>I</em>
-                  </ToolbarButton>
-                  <span className="mx-1 h-5 w-px bg-[#cfc7b8]" />
-                  <ToolbarButton
-                    label="Bullet list"
-                    active={editor?.isActive('bulletList') ?? false}
-                    onClick={() => editor?.chain().focus().toggleBulletList().run()}
-                  >
-                    ☷
-                  </ToolbarButton>
-                  <ToolbarButton
-                    label="Numbered list"
-                    active={editor?.isActive('orderedList') ?? false}
-                    onClick={() => editor?.chain().focus().toggleOrderedList().run()}
-                  >
-                    1.
-                  </ToolbarButton>
-                  <span className="mx-1 h-5 w-px bg-[#cfc7b8]" />
-                  <ToolbarButton label="Undo" onClick={() => editor?.chain().focus().undo().run()}>
-                    ↶
-                  </ToolbarButton>
-                  <ToolbarButton label="Redo" onClick={() => editor?.chain().focus().redo().run()}>
-                    ↷
-                  </ToolbarButton>
-                  <span className="ml-auto hidden pr-2 text-[10px] text-[#7a7364] sm:inline">
-                    Rich text
-                  </span>
-                </div>
-                <EditorContent
-                  editor={editor}
-                  className="tiptap-content min-h-[240px] px-5 py-4 md:px-8 md:py-6"
-                />
-              </div>
-              <div className="mt-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-                <span className="text-[10px] text-[#7a7364]">
-                  Save logs the edited HTML to the developer console.
+              <div className="flex items-center justify-between border-t border-[#e5dfd3] px-5 py-3.5 md:px-6">
+                <span className="text-[10px] text-[#5c5749]">
+                  Showing{' '}
+                  <strong className="text-[#202808]">
+                    {filtered.length ? 1 : 0}–{filtered.length}
+                  </strong>{' '}
+                  of 24 appointments
                 </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const html = editor?.getHTML() ?? '';
-                    console.log(html);
-                    feedback('Treatment description saved');
-                  }}
-                  disabled={!editor}
-                  className="inline-flex w-fit items-center gap-2 rounded-xl bg-[#33432b] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#2e4a34] disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  <span aria-hidden="true">✓</span>Save
-                </button>
+                <div className="flex gap-1">
+                  <button
+                    aria-label="Previous page"
+                    onClick={() => feedback('You’re viewing the first page')}
+                    className="rounded-lg border border-[#cfc7b8] p-1.5 text-[#5c5749] hover:bg-[#f4f1e8]"
+                  >
+                    <Icon name="chevron" size={13} />
+                  </button>
+                  <button
+                    aria-label="Next page"
+                    onClick={() => feedback('Next appointments loaded')}
+                    className="rounded-lg border border-[#cfc7b8] p-1.5 text-[#5c5749] hover:bg-[#f4f1e8]"
+                  >
+                    <Icon name="chevron" size={13} />
+                  </button>
+                </div>
               </div>
+            </section>
+            <section
+              id="treatment-editor"
+              className="mt-5 scroll-mt-24 overflow-hidden rounded-2xl border border-[#cfc7b8] bg-surface-raised"
+            >
+              <div className="flex flex-col justify-between gap-4 border-b border-[#e5dfd3] p-5 md:flex-row md:items-center md:px-6">
+                <div>
+                  <div className="mb-1 flex items-center gap-2">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#a4b49a]/35 text-[#2e4a34]">
+                      <Icon name="leaf" size={15} />
+                    </span>
+                    <span className="text-[10px] font-bold uppercase tracking-[.13em] text-[#5c5749]">
+                      Treatment details
+                    </span>
+                  </div>
+                  <h2 className="font-serif text-lg font-semibold">Deep tissue massage</h2>
+                  <p className="mt-1 text-xs text-[#5c5749]">
+                    Edit the treatment description shown to your clients.
+                  </p>
+                </div>
+                <span className="w-fit rounded-full bg-[#a4b49a]/35 px-2.5 py-1 text-[10px] font-bold text-[#2e4a34]">
+                  Published
+                </span>
+              </div>
+              <div className="p-4 md:p-6">
+                <div className="overflow-hidden rounded-xl border border-[#cfc7b8] bg-white shadow-[0_2px_10px_rgba(32,40,8,.03)]">
+                  <div
+                    role="toolbar"
+                    aria-label="Text formatting"
+                    className="flex flex-wrap items-center gap-1 border-b border-[#e5dfd3] bg-[#faf8f3] p-2"
+                  >
+                    <ToolbarButton
+                      label="Heading 2"
+                      active={editor?.isActive('heading', { level: 2 }) ?? false}
+                      onClick={() => editor?.chain().focus().toggleHeading({ level: 2 }).run()}
+                    >
+                      H2
+                    </ToolbarButton>
+                    <ToolbarButton
+                      label="Paragraph"
+                      active={editor?.isActive('paragraph') ?? false}
+                      onClick={() => editor?.chain().focus().setParagraph().run()}
+                    >
+                      ¶
+                    </ToolbarButton>
+                    <span className="mx-1 h-5 w-px bg-[#cfc7b8]" />
+                    <ToolbarButton
+                      label="Bold"
+                      active={editor?.isActive('bold') ?? false}
+                      onClick={() => editor?.chain().focus().toggleBold().run()}
+                    >
+                      <strong>B</strong>
+                    </ToolbarButton>
+                    <ToolbarButton
+                      label="Italic"
+                      active={editor?.isActive('italic') ?? false}
+                      onClick={() => editor?.chain().focus().toggleItalic().run()}
+                    >
+                      <em>I</em>
+                    </ToolbarButton>
+                    <span className="mx-1 h-5 w-px bg-[#cfc7b8]" />
+                    <ToolbarButton
+                      label="Bullet list"
+                      active={editor?.isActive('bulletList') ?? false}
+                      onClick={() => editor?.chain().focus().toggleBulletList().run()}
+                    >
+                      ☷
+                    </ToolbarButton>
+                    <ToolbarButton
+                      label="Numbered list"
+                      active={editor?.isActive('orderedList') ?? false}
+                      onClick={() => editor?.chain().focus().toggleOrderedList().run()}
+                    >
+                      1.
+                    </ToolbarButton>
+                    <span className="mx-1 h-5 w-px bg-[#cfc7b8]" />
+                    <ToolbarButton
+                      label="Undo"
+                      onClick={() => editor?.chain().focus().undo().run()}
+                    >
+                      ↶
+                    </ToolbarButton>
+                    <ToolbarButton
+                      label="Redo"
+                      onClick={() => editor?.chain().focus().redo().run()}
+                    >
+                      ↷
+                    </ToolbarButton>
+                    <span className="ml-auto hidden pr-2 text-[10px] text-[#5c5749] sm:inline">
+                      Rich text
+                    </span>
+                  </div>
+                  <EditorContent
+                    editor={editor}
+                    className="tiptap-content min-h-[240px] px-5 py-4 md:px-8 md:py-6"
+                  />
+                </div>
+                <div className="mt-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                  <span className="text-[10px] text-[#5c5749]">
+                    Save logs the edited HTML to the developer console.
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const html = editor?.getHTML() ?? '';
+                      console.log(html);
+                      feedback('Treatment description saved');
+                    }}
+                    disabled={!editor}
+                    className="inline-flex w-fit items-center gap-2 rounded-xl bg-[#33432b] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#2e4a34] disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    <span aria-hidden="true">✓</span>Save
+                  </button>
+                </div>
+              </div>
+            </section>
+            <div className="mt-6 flex flex-col justify-between gap-1 pb-3 text-[10px] text-[#5c5749] sm:flex-row">
+              <span>
+                Serenova admin <span className="px-1">·</span> Take a moment for yourself, too.
+              </span>
+              <span>© 2026 Serenova Wellness Spa</span>
             </div>
-          </section>
-          <div className="mt-6 flex flex-col justify-between gap-1 pb-3 text-[10px] text-[#7a7364] sm:flex-row">
-            <span>
-              Serenova admin <span className="px-1">·</span> Take a moment for yourself, too.
-            </span>
-            <span>© 2026 Serenova Wellness Spa</span>
           </div>
-        </div>
-      </main>
-      {notice && (
-        <div
-          role="status"
-          className="fixed bottom-5 right-5 z-[60] rounded-xl bg-[#33432b] px-4 py-3 text-xs font-semibold text-white shadow-xl"
-        >
-          {notice}
-        </div>
-      )}
-    </div>
+        </main>
+        {notice && (
+          <div
+            role="status"
+            className="fixed bottom-5 right-5 z-[60] rounded-xl bg-[#33432b] px-4 py-3 text-xs font-semibold text-white shadow-xl"
+          >
+            {notice}
+          </div>
+        )}
+      </div>
+    </>
   );
 }
 
@@ -874,7 +895,7 @@ function Metric({
           {change}
         </span>
       </div>
-      <p className="mt-3 text-[10px] text-[#7a7364]">{detail}</p>
+      <p className="mt-3 text-[10px] text-[#5c5749]">{detail}</p>
     </div>
   );
 }

@@ -146,7 +146,7 @@ export default function Gallery() {
         <meta property="og:type" content="website" />
       </Helmet>
 
-      <div className="relative overflow-hidden">
+      <div className="relative overflow-hidden" inert={Boolean(lightbox)}>
         <BlobGreen className="absolute -top-16 -right-16 w-64 h-64 pointer-events-none opacity-50" />
         <BlobLilac className="absolute top-60 -left-20 w-72 h-72 pointer-events-none opacity-40" />
 
@@ -213,6 +213,7 @@ export default function Gallery() {
                   height={300}
                   className="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
+                  decoding="async"
                   onError={(e) => {
                     const img = e.currentTarget;
                     if (img.dataset.fallbackApplied) return;
@@ -260,6 +261,7 @@ export default function Gallery() {
                 alt={lightbox.alt}
                 width={700}
                 height={520}
+                decoding="async"
                 className="w-full aspect-[700/520] max-h-[80vh] w-auto mx-auto rounded-2xl object-cover"
               />
               <p className="text-center mt-4 text-sm text-white opacity-80">{lightbox.alt}</p>
