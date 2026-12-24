@@ -2,10 +2,15 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import Admin from '../src/pages/Admin';
 import Booking from '../src/pages/Booking';
 import Contact from '../src/pages/Contact';
+
+beforeAll(() => {
+  Element.prototype.scrollIntoView = vi.fn();
+  window.scrollTo = vi.fn();
+});
 
 function renderWithProviders(ui: React.ReactElement, route = '/') {
   return render(
@@ -70,7 +75,12 @@ describe('Admin dashboard', () => {
 });
 
 describe('Contact page', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it('submits the contact form and allows sending another message', async () => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
     const user = userEvent.setup();
     renderWithProviders(<Contact />, '/contact');
 
@@ -87,5 +97,98 @@ describe('Contact page', () => {
 
     await user.click(screen.getByRole('button', { name: 'Send another message' }));
     expect((screen.getByLabelText('Your name') as HTMLInputElement).value).toBe('');
+  });
+
+  it('renders the interactive Google Maps iframe and View Pin link when WebGL is supported', () => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({} as RenderingContext);
+
+    renderWithProviders(<Contact />, '/contact');
+
+    const iframe = screen.getByTitle('Serenova Wellness Spa location');
+    const embedUrl = new URL(iframe.getAttribute('src')!);
+    expect(embedUrl.hostname).toBe('google.com');
+    expect(embedUrl.pathname).toBe('/maps');
+    expect(embedUrl.searchParams.get('q')).toBe('44.483303,-124.082885');
+    expect(embedUrl.searchParams.get('z')).toBe('16');
+    expect(embedUrl.searchParams.get('output')).toBe('embed');
+
+    const viewPinLink = screen.getByRole('link', {
+      name: 'Open Serenova Wellness Spa pin in Google Maps',
+    });
+    const pinUrl = new URL(viewPinLink.getAttribute('href')!);
+    expect(pinUrl.hostname).toBe('www.google.com');
+    expect(pinUrl.pathname).toBe('/maps/search/');
+    expect(pinUrl.searchParams.get('api')).toBe('1');
+    expect(pinUrl.searchParams.get('query')).toBe('44.483303,-124.082885');
+  });
+
+  it('renders the static map fallback image and verified direction links when WebGL is unavailable', () => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+
+    renderWithProviders(<Contact />, '/contact');
+
+    expect(screen.queryByTitle('Serenova Wellness Spa location')).toBeNull();
+
+    const fallbackImg = screen.getByAltText(
+      'Static map showing Serenova Wellness Spa at the end of NW Quail St in Seal Rock, OR',
+    );
+    expect(fallbackImg).toBeTruthy();
+
+    const googleLink = screen.getByRole('link', { name: /Open in Google Maps/ });
+    const googleUrl = new URL(googleLink.getAttribute('href')!);
+    expect(googleUrl.hostname).toBe('www.google.com');
+    expect(googleUrl.pathname).toBe('/maps/search/');
+    expect(googleUrl.searchParams.get('api')).toBe('1');
+    expect(googleUrl.searchParams.get('query')).toBe('44.483303,-124.082885');
+
+    const appleLink = screen.getByRole('link', { name: /Open in Apple Maps/ });
+    const appleUrl = new URL(appleLink.getAttribute('href')!);
+    expect(appleUrl.hostname).toBe('maps.apple.com');
+    expect(appleUrl.searchParams.get('ll')).toBe('44.483303,-124.082885');
+    expect(appleUrl.searchParams.get('q')).toBe('Serenova Wellness Spa');
+  });
+
+  it('falls back safely when getContext throws an error', () => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => {
+      throw new Error('WebGL blocked by browser policy');
+    });
+
+    renderWithProviders(<Contact />, '/contact');
+
+    expect(screen.queryByTitle('Serenova Wellness Spa location')).toBeNull();
+    expect(
+      screen.getByAltText(
+        'Static map showing Serenova Wellness Spa at the end of NW Quail St in Seal Rock, OR',
+      ),
+    ).toBeTruthy();
+  });
+
+  it('renders the text-only fallback card with direction links when the static map fails to load', () => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+
+    renderWithProviders(<Contact />, '/contact');
+
+    const fallbackImg = screen.getByAltText(
+      'Static map showing Serenova Wellness Spa at the end of NW Quail St in Seal Rock, OR',
+    );
+    fireEvent.error(fallbackImg);
+
+    expect(
+      screen.queryByAltText(
+        'Static map showing Serenova Wellness Spa at the end of NW Quail St in Seal Rock, OR',
+      ),
+    ).toBeNull();
+    expect(screen.getByText('Map preview unavailable. Open directions below:')).toBeTruthy();
+
+    const googleLink = screen.getByRole('link', { name: /Open in Google Maps/ });
+    const googleUrl = new URL(googleLink.getAttribute('href')!);
+    expect(googleUrl.hostname).toBe('www.google.com');
+    expect(googleUrl.searchParams.get('query')).toBe('44.483303,-124.082885');
+
+    const appleLink = screen.getByRole('link', { name: /Open in Apple Maps/ });
+    const appleUrl = new URL(appleLink.getAttribute('href')!);
+    expect(appleUrl.hostname).toBe('maps.apple.com');
+    expect(appleUrl.searchParams.get('ll')).toBe('44.483303,-124.082885');
+    expect(appleUrl.searchParams.get('q')).toBe('Serenova Wellness Spa');
   });
 });
