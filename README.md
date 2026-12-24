@@ -4,6 +4,10 @@ A responsive single-page wellness and spa web application built with **React**, 
 
 **Live Demo**: [https://sarahnessa.github.io/spa-web-app/](https://sarahnessa.github.io/spa-web-app/)
 
+## Preview
+
+<img width="360" height="203" alt="spa_5" src="https://github.com/user-attachments/assets/05cf4a34-5fa2-4517-b9a4-973d2145cf80" />
+
 ## Highlights
 
 - **Responsive Booking Flow:** Seamless navigation across _Home_, _About Us_, _Book Now_, _Gallery_, and _Contact_ with a mobile-friendly drawer.
