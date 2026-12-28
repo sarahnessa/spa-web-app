@@ -3,7 +3,7 @@ import { render, screen, within, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
 import { HelmetProvider } from 'react-helmet-async';
-import { MemoryRouter, Route, Routes } from 'react-router';
+import { createMemoryRouter, RouterProvider } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import Layout from '../src/components/Layout';
 import About from '../src/pages/About';
@@ -15,21 +15,16 @@ import Home from '../src/pages/Home';
 import MedicalIntake from '../src/pages/MedicalIntake';
 
 function renderPage(Page: ComponentType, path = '/') {
+  const router = createMemoryRouter(
+    Page === Admin
+      ? [{ path: '*', element: <Admin /> }]
+      : [{ element: <Layout />, children: [{ path: '*', element: <Page /> }] }],
+    { initialEntries: [path] },
+  );
+
   return render(
     <HelmetProvider>
-      <MemoryRouter initialEntries={[path]}>
-        {Page === Admin ? (
-          <Routes>
-            <Route path="*" element={<Admin />} />
-          </Routes>
-        ) : (
-          <Routes>
-            <Route element={<Layout />}>
-              <Route path="*" element={<Page />} />
-            </Route>
-          </Routes>
-        )}
-      </MemoryRouter>
+      <RouterProvider router={router} />
     </HelmetProvider>,
   );
 }
@@ -54,9 +49,15 @@ describe('page accessibility', () => {
     const { container } = renderPage(Page, path);
     if (Page === Contact) {
       const mapFrame = container.querySelector('iframe');
-      expect(mapFrame?.getAttribute('title')).toBe('Serenova Wellness Spa location');
-      // jsdom's cross-window iframe shim is incompatible with axe-core frame traversal.
-      mapFrame?.remove();
+      if (mapFrame) {
+        expect(mapFrame.getAttribute('title')).toBe('Serenova Wellness Spa location');
+        // jsdom's cross-window iframe shim is incompatible with axe-core frame traversal.
+        mapFrame.remove();
+      } else {
+        expect(
+          container.querySelector('img[alt^="Static map showing Serenova Wellness Spa"]'),
+        ).not.toBeNull();
+      }
     }
     await expectAccessible(container);
   });

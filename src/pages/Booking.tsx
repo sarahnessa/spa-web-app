@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router';
 import { Helmet } from 'react-helmet-async';
 import { BlobGreen, BlobLilac } from '../components/Blobs';
 import { IconMeditation } from './Home';
+import { sendBookingConfirmation } from '../services/bookingConfirmationEmail';
 
 const services = [
   {
@@ -152,6 +153,9 @@ export default function Booking() {
   const { hash } = useLocation();
   const [step, setStep] = useState<Step>('service');
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [confirmationMode, setConfirmationMode] = useState<'sent' | 'demo'>('sent');
   const [calendarMonth, setCalendarMonth] = useState(
     () => new Date(new Date().getFullYear(), new Date().getMonth(), 1),
   );
@@ -236,6 +240,37 @@ export default function Booking() {
     setForm((f) => ({ ...f, [field]: value }));
   }
 
+  async function confirmBooking() {
+    if (!selectedService || isSubmitting) return;
+    setIsSubmitting(true);
+    setSubmitError('');
+    try {
+      const result = await sendBookingConfirmation({
+        serviceName: selectedService.name,
+        duration: selectedService.duration,
+        price: selectedService.price,
+        clinician: form.clinician,
+        date: form.date,
+        time: form.time,
+        firstName: form.firstName,
+        lastName: form.lastName,
+        email: form.email,
+        notes: form.notes,
+      });
+      setConfirmationMode(result.mode);
+      setSubmitted(true);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : 'We couldn’t send your confirmation email. Please try again.',
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
   function canProceed() {
     if (step === 'service') return !!form.service && !!form.clinician;
     if (step === 'datetime') return !!form.date && !!form.time;
@@ -259,8 +294,10 @@ export default function Booking() {
             style={{ color: 'var(--muted-foreground)' }}
           >
             Your {selectedService?.name} session is confirmed for {form.date} at {form.time} with{' '}
-            {form.clinician === 'No preference' ? 'our team' : form.clinician}. A confirmation email
-            is on its way to {form.email}.
+            {form.clinician === 'No preference' ? 'our team' : form.clinician}.{' '}
+            {confirmationMode === 'sent'
+              ? `A confirmation email is on its way to ${form.email}.`
+              : 'This local demo has simulated the confirmation; no email was sent.'}
           </p>
           <button
             type="button"
@@ -809,16 +846,23 @@ export default function Booking() {
                   Continue
                 </button>
               ) : (
-                <button
-                  onClick={() => {
-                    setSubmitted(true);
-                    window.scrollTo({ top: 0, behavior: 'instant' });
-                  }}
-                  className="px-6 py-2.5 rounded-full text-sm font-semibold"
-                  style={{ backgroundColor: 'var(--primary-strong)', color: 'white' }}
-                >
-                  Confirm Booking
-                </button>
+                <div className="flex flex-col items-end gap-2">
+                  {submitError && (
+                    <p role="alert" className="max-w-xs text-right text-sm text-red-700">
+                      {submitError}
+                    </p>
+                  )}
+                  <button
+                    type="button"
+                    onClick={confirmBooking}
+                    disabled={isSubmitting}
+                    aria-busy={isSubmitting}
+                    className="px-6 py-2.5 rounded-full text-sm font-semibold disabled:cursor-wait disabled:opacity-60"
+                    style={{ backgroundColor: 'var(--primary-strong)', color: 'white' }}
+                  >
+                    {isSubmitting ? 'Sending confirmation…' : 'Confirm Booking'}
+                  </button>
+                </div>
               )}
             </div>
           </div>

@@ -23,6 +23,7 @@ function renderWithProviders(ui: React.ReactElement, route = '/') {
 describe('Booking flow', () => {
   it('completes a full multi-step booking from service selection to confirmation', async () => {
     const user = userEvent.setup();
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status: 200 }));
     renderWithProviders(<Booking />, '/booking');
 
     // Step 1: Service & Practitioner
@@ -53,7 +54,7 @@ describe('Booking flow', () => {
     expect(screen.getByText('Elara Moss')).toBeTruthy();
     await user.click(screen.getByRole('button', { name: 'Confirm Booking' }));
 
-    expect(screen.getByRole('heading', { name: 'You are booked, Elara.' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'You are booked, Elara.' })).toBeTruthy();
   });
 });
 
