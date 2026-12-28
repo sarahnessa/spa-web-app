@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { BlobGreen, BlobLilac, BlobBlue } from '../components/Blobs';
 import { Helmet } from 'react-helmet-async';
-import mapFallback from '../assets/seal-rock-map-fallback.webp';
 
 function useWebGLSupport() {
   const [supported, setSupported] = useState(true);
@@ -316,8 +315,7 @@ export default function Contact() {
                 ) : !imgError ? (
                   <div className="relative w-full h-[260px] sm:h-[320px]">
                     <img
-                      src={mapFallback}
-                      //src="/assets/broken-test.png"
+                      src={`${import.meta.env.BASE_URL}seal-rock-map-fallback.webp`}
                       width={900}
                       height={600}
                       loading="lazy"
