@@ -2,7 +2,10 @@
 
 A responsive single-page wellness and spa web application built with **React**, **TypeScript**, **Vite**, and **Tailwind CSS**, featuring comprehensive testing via **Playwright** and **Vitest**.
 
-**Live Demo**: [https://sarahnessa.github.io/spa-web-app/](https://sarahnessa.github.io/spa-web-app/)
+## Live Demo
+
+- **Storefront:** [https://sarahnessa.github.io/spa-web-app/](https://sarahnessa.github.io/spa-web-app/)
+- **Admin View (unlinked):** [https://sarahnessa.github.io/spa-web-app/admin/](https://sarahnessa.github.io/spa-web-app/admin/)
 
 ## Preview
 
@@ -11,6 +14,8 @@ A responsive single-page wellness and spa web application built with **React**, 
 ## Highlights
 
 - **Responsive Booking Flow:** Seamless navigation across _Home_, _About Us_, _Book Now_, _Gallery_, and _Contact_ with a mobile-friendly drawer.
+- **Standalone Admin View:** Includes an unlinked `/admin/` route for internal or demo management workflows outside the primary guest navigation.
+- **Automated Booking Confirmations:** Sends an HTML appointment summary via EmailJS (`bookingConfirmationEmail.ts`) with a local demo fallback and accessible error states.
 - **Accessible & Tested:** Uses semantic markup, ARIA attributes, and automated checks with `vitest-axe` and Playwright across Chromium, Firefox, WebKit, and mobile viewports.
 - **Modern Stack:** React 19, TypeScript, Vite, Tailwind CSS v4, Oxlint, and Prettier.
 
@@ -35,6 +40,12 @@ npm run build             # Production build
 ```
 
 ---
+
+## Links
+
+- **Live App:** [https://sarahnessa.github.io/spa-web-app/](https://sarahnessa.github.io/spa-web-app/)
+- **Admin Route:** [https://sarahnessa.github.io/spa-web-app/admin/](https://sarahnessa.github.io/spa-web-app/admin/)
+- **Repository:** [https://github.com/sarahnessa/spa-web-app](https://github.com/sarahnessa/spa-web-app)
 
 ## Author
 
