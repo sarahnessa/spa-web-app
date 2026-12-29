@@ -90,7 +90,7 @@ const categories = ['All', 'Spaces', 'Treatments', 'Botanicals', 'Nature'];
 export default function Gallery() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [lightbox, setLightbox] = useState<(typeof photos)[0] | null>(null);
-  const lightboxRef = useRef<HTMLDivElement>(null);
+  const lightboxRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -243,19 +243,24 @@ export default function Gallery() {
 
         {/* Lightbox */}
         {lightbox && (
-          <div
+          <dialog
             ref={lightboxRef}
-            role="dialog"
+            open
             aria-modal="true"
             aria-label={`Image preview: ${lightbox.alt}`}
-            className="fixed inset-0 z-50 flex items-center justify-center p-6"
-            style={{
-              backgroundColor: 'rgba(30,22,18,0.85)',
-              backdropFilter: 'blur(8px)',
-            }}
-            onClick={() => setLightbox(null)}
+            className="fixed inset-0 z-50 m-0 flex h-full w-full max-h-none max-w-none items-center justify-center border-0 bg-transparent p-6"
           >
-            <div className="relative max-w-4xl w-full" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              aria-label="Close image preview"
+              className="absolute inset-0 h-full w-full cursor-default border-0"
+              style={{
+                backgroundColor: 'rgba(30,22,18,0.85)',
+                backdropFilter: 'blur(8px)',
+              }}
+              onClick={() => setLightbox(null)}
+            />
+            <div className="relative z-10 w-full max-w-4xl">
               <img
                 src={lightbox.src}
                 alt={lightbox.alt}
@@ -275,7 +280,7 @@ export default function Gallery() {
                 ×
               </button>
             </div>
-          </div>
+          </dialog>
         )}
 
         <BlobBlue className="absolute bottom-20 right-0 w-56 h-56 pointer-events-none opacity-40" />

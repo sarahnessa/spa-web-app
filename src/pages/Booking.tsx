@@ -598,52 +598,49 @@ export default function Booking() {
                     Available dates are outlined; unavailable dates cannot be selected.
                   </p>
                 </div>
-                <p
-                  id="booking-time-label"
-                  className="block mb-3 text-sm font-semibold"
-                  style={{ color: 'var(--foreground)' }}
-                >
-                  Time
-                </p>
-                {form.date ? (
-                  <div
-                    role="group"
-                    aria-labelledby="booking-time-label"
-                    className="grid grid-cols-2 sm:grid-cols-4 gap-2"
+                <fieldset className="m-0 min-w-0 border-0 p-0">
+                  <legend
+                    className="mb-3 block p-0 text-sm font-semibold"
+                    style={{ color: 'var(--foreground)' }}
                   >
-                    {availableTimes(new Date(`${form.date}T00:00:00`)).map((t) => (
-                      <button
-                        key={t}
-                        type="button"
-                        aria-pressed={form.time === t}
-                        onClick={() => update('time', t)}
-                        className="py-2.5 rounded-xl text-xs font-semibold border-2 transition-all duration-200"
-                        style={{
-                          borderColor: form.time === t ? 'var(--primary)' : 'var(--border)',
-                          backgroundColor:
-                            form.time === t
-                              ? 'color-mix(in srgb, var(--surface-mint) 46%, var(--background))'
-                              : 'var(--background)',
-                          color: 'var(--foreground)',
-                        }}
-                      >
-                        {t}
-                      </button>
-                    ))}
-                    {availableTimes(new Date(`${form.date}T00:00:00`)).length === 0 && (
-                      <p
-                        className="col-span-full text-sm"
-                        style={{ color: 'var(--muted-foreground)' }}
-                      >
-                        No appointment times are available for this date.
-                      </p>
-                    )}
-                  </div>
-                ) : (
-                  <p className="text-sm" style={{ color: 'var(--muted-foreground)' }}>
-                    Choose a date to see available appointment times.
-                  </p>
-                )}
+                    Time
+                  </legend>
+                  {form.date ? (
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                      {availableTimes(new Date(`${form.date}T00:00:00`)).map((t) => (
+                        <button
+                          key={t}
+                          type="button"
+                          aria-pressed={form.time === t}
+                          onClick={() => update('time', t)}
+                          className="py-2.5 rounded-xl text-xs font-semibold border-2 transition-all duration-200"
+                          style={{
+                            borderColor: form.time === t ? 'var(--primary)' : 'var(--border)',
+                            backgroundColor:
+                              form.time === t
+                                ? 'color-mix(in srgb, var(--surface-mint) 46%, var(--background))'
+                                : 'var(--background)',
+                            color: 'var(--foreground)',
+                          }}
+                        >
+                          {t}
+                        </button>
+                      ))}
+                      {availableTimes(new Date(`${form.date}T00:00:00`)).length === 0 && (
+                        <p
+                          className="col-span-full text-sm"
+                          style={{ color: 'var(--muted-foreground)' }}
+                        >
+                          No appointment times are available for this date.
+                        </p>
+                      )}
+                    </div>
+                  ) : (
+                    <p className="text-sm" style={{ color: 'var(--muted-foreground)' }}>
+                      Choose a date to see available appointment times.
+                    </p>
+                  )}
+                </fieldset>
               </div>
             )}
 

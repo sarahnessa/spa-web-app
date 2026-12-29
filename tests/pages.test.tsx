@@ -40,7 +40,8 @@ describe('Booking flow', () => {
     const availableDays = screen.getAllByRole('button', { name: / available$/i });
     await user.click(availableDays[0]);
 
-    const timeSlots = screen.getAllByRole('button', { name: /AM|PM/ });
+    const timeGroup = screen.getByRole('group', { name: 'Time' });
+    const timeSlots = within(timeGroup).getAllByRole('button', { name: /AM|PM/ });
     await user.click(timeSlots[0]);
     await user.click(screen.getByRole('button', { name: 'Continue' }));
 
@@ -64,6 +65,9 @@ describe('Admin dashboard', () => {
     renderWithProviders(<Admin />, '/admin');
 
     const searchInput = screen.getByLabelText('Search all admin records');
+    expect(screen.getByRole('button', { name: 'More options for Phoenix Baker' })).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Export' }));
+    expect(screen.getByRole('status').textContent).toBe('Export is not available yet.');
     await user.type(searchInput, 'Phoenix');
 
     expect(screen.getAllByText('Phoenix Baker').length).toBeGreaterThan(0);

@@ -629,7 +629,7 @@ export default function Admin() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => feedback('Appointment list exported')}
+                    onClick={() => feedback('Export is not available yet.')}
                     className="h-9 rounded-lg border border-[#cfc7b8] px-3 text-[11px] font-semibold text-[#5c5749] hover:bg-[#f4f1e8]"
                   >
                     Export
@@ -677,10 +677,17 @@ export default function Admin() {
                         </td>
                         <td className="px-5 py-3.5 text-right">
                           <button
+                            type="button"
                             onClick={() => feedback(`Options for ${booking.name}`)}
                             className="rounded-lg p-1.5 text-[#5c5749] hover:bg-[#e5dfd3]/70"
-                            aria-label={`More options for ${booking.name}`}
+                            aria-labelledby={`booking-options-${booking.name.replace(/\W+/g, '-')}`}
                           >
+                            <span
+                              id={`booking-options-${booking.name.replace(/\W+/g, '-')}`}
+                              className="sr-only"
+                            >
+                              More options for {booking.name}
+                            </span>
                             <Icon name="more" size={16} />
                           </button>
                         </td>
