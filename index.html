@@ -13,19 +13,27 @@
       onload="this.media = 'all'"
     />
 
-    <!-- Preload image -->
-    <link
-      rel="preload"
-      as="image"
-      href="/spa-web-app/Serenova-hero-collage.webp"
-      fetchpriority="high"
-    />
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Serenova Spa - Fall into Stillness</title>
-    <script type="module" crossorigin src="/spa-web-app/assets/index-BPiapi4U.js"></script>
+
+    <!-- Restore SPA route after GitHub Pages 404.html redirect -->
+    <script>
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&');
+            })
+            .join('?');
+          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
+        }
+      })(window.location);
+    </script>
+    <script type="module" crossorigin src="/spa-web-app/assets/index-Dvjurg6_.js"></script>
     <link rel="modulepreload" crossorigin href="/spa-web-app/assets/jsx-runtime-CoNj0LWq.js">
-    <link rel="stylesheet" crossorigin href="/spa-web-app/assets/index-CO2-vuti.css">
+    <link rel="stylesheet" crossorigin href="/spa-web-app/assets/index-DS8UJAYR.css">
   </head>
   <body>
     <div id="root"></div>
