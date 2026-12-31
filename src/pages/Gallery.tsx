@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { BlobGreen, BlobLilac, BlobBlue } from '../components/Blobs';
+import { createPortal } from 'react-dom';
 
 const photos = [
   {
@@ -96,17 +97,21 @@ export default function Gallery() {
   useEffect(() => {
     if (!lightbox) return;
     const dialog = lightboxRef.current;
+    if (dialog && !dialog.open) {
+      dialog.showModal();
+    }
+
     const closeButton = dialog?.querySelector<HTMLButtonElement>(
       "button[aria-label='Close image']",
     );
-    closeButton?.focus();
+    const rafId = requestAnimationFrame(() => closeButton?.focus());
+
+    function handleCancel(event: Event) {
+      event.preventDefault();
+      setLightbox(null);
+    }
 
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        setLightbox(null);
-        return;
-      }
       if (event.key !== 'Tab' || !dialog) return;
       const focusable = Array.from(
         dialog.querySelectorAll<HTMLElement>(
@@ -124,9 +129,15 @@ export default function Gallery() {
         first.focus();
       }
     }
+
+    dialog?.addEventListener('cancel', handleCancel);
     document.addEventListener('keydown', handleKeyDown);
+
     return () => {
+      cancelAnimationFrame(rafId);
+      dialog?.removeEventListener('cancel', handleCancel);
       document.removeEventListener('keydown', handleKeyDown);
+      if (dialog?.open) dialog.close();
       openerRef.current?.focus();
     };
   }, [lightbox]);
@@ -242,46 +253,42 @@ export default function Gallery() {
         </section>
 
         {/* Lightbox */}
-        {lightbox && (
-          <dialog
-            ref={lightboxRef}
-            open
-            aria-modal="true"
-            aria-label={`Image preview: ${lightbox.alt}`}
-            className="fixed inset-0 z-50 m-0 flex h-full w-full max-h-none max-w-none items-center justify-center border-0 bg-transparent p-6"
-          >
-            <button
-              type="button"
-              aria-label="Close image preview"
-              className="absolute inset-0 h-full w-full cursor-default border-0"
-              style={{
-                backgroundColor: 'rgba(30,22,18,0.85)',
-                backdropFilter: 'blur(8px)',
+        {lightbox &&
+          createPortal(
+            <dialog
+              ref={lightboxRef}
+              aria-modal="true"
+              aria-label={`Image preview: ${lightbox.alt}`}
+              className="fixed inset-0 z-50 m-0 h-screen w-screen max-h-none max-w-none bg-transparent p-6 backdrop:bg-[#1e1612]/85 backdrop:backdrop-blur-md"
+              onClick={(e) => {
+                if (e.target === e.currentTarget) setLightbox(null);
               }}
-              onClick={() => setLightbox(null)}
-            />
-            <div className="relative z-10 w-full max-w-4xl">
-              <img
-                src={lightbox.src}
-                alt={lightbox.alt}
-                width={700}
-                height={520}
-                decoding="async"
-                className="w-full aspect-[700/520] max-h-[80vh] w-auto mx-auto rounded-2xl object-cover"
-              />
-              <p className="text-center mt-4 text-sm text-white opacity-80">{lightbox.alt}</p>
-              <button
-                type="button"
-                aria-label="Close image"
-                onClick={() => setLightbox(null)}
-                className="absolute -top-4 -right-4 w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-lg"
-                style={{ backgroundColor: 'var(--primary-strong)', color: 'white' }}
-              >
-                ×
-              </button>
-            </div>
-          </dialog>
-        )}
+            >
+              <div className="relative z-10 mx-auto flex h-full w-full max-w-4xl flex-col items-center justify-center">
+                <div className="relative">
+                  <img
+                    src={lightbox.src}
+                    alt={lightbox.alt}
+                    width={700}
+                    height={520}
+                    decoding="sync"
+                    className="aspect-[700/520] max-h-[80vh] max-w-full w-auto rounded-2xl object-cover"
+                  />
+                  <button
+                    type="button"
+                    aria-label="Close image"
+                    onClick={() => setLightbox(null)}
+                    className="absolute -top-4 -right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full text-lg font-bold text-white"
+                    style={{ backgroundColor: 'var(--primary-strong)' }}
+                  >
+                    ×
+                  </button>
+                </div>
+                <p className="mt-4 text-center text-sm text-white/80">{lightbox.alt}</p>
+              </div>
+            </dialog>,
+            document.body,
+          )}
 
         <BlobBlue className="absolute bottom-20 right-0 w-56 h-56 pointer-events-none opacity-40" />
       </div>
