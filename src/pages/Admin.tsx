@@ -176,6 +176,16 @@ const navItems: { label: string; icon: IconName }[] = [
   { label: 'Reports', icon: 'chart' },
 ];
 
+const REVENUE_DAYS = [
+  { label: 'Mon', value: 42 },
+  { label: 'Tue', value: 58 },
+  { label: 'Wed', value: 48 },
+  { label: 'Thu', value: 72 },
+  { label: 'Fri', value: 57 },
+  { label: 'Sat', value: 86 },
+  { label: 'Sun', value: 68 },
+];
+
 export default function Admin() {
   const [activeNav, setActiveNav] = useState('Overview');
   const [activeFilter, setActiveFilter] = useState('All bookings');
@@ -526,26 +536,18 @@ export default function Admin() {
                   </span>
                 </div>
                 <div className="relative h-[190px] w-full">
-                  <div className="absolute inset-0 flex flex-col justify-between pb-7">
+                  <div className="pointer-events-none absolute inset-x-0 top-0 bottom-7 flex flex-col justify-between">
                     <div className="border-t border-dashed border-[#e5dfd3]" />
                     <div className="border-t border-dashed border-[#e5dfd3]" />
                     <div className="border-t border-dashed border-[#e5dfd3]" />
                     <div className="border-t border-dashed border-[#e5dfd3]" />
                   </div>
-                  <div className="absolute inset-0 bottom-7 flex items-end justify-between px-1">
-                    <Bars values={[42, 58, 48, 72, 57, 86, 68]} />
-                  </div>
-                  <div className="absolute inset-x-0 bottom-0 flex justify-between px-1 text-[10px] text-[#5c5749]">
-                    <span>Mon</span>
-                    <span>Tue</span>
-                    <span>Wed</span>
-                    <span>Thu</span>
-                    <span>Fri</span>
-                    <span>Sat</span>
-                    <span>Sun</span>
+                  <div className="relative z-10 flex h-full items-end justify-between gap-2 px-1">
+                    <Bars data={REVENUE_DAYS} />
                   </div>
                 </div>
               </div>
+
               <div className="flex flex-col rounded-2xl border border-[#cfc7b8] bg-surface-raised p-5 md:p-6">
                 <div className="mb-4 flex items-center justify-between">
                   <div>
@@ -924,19 +926,27 @@ function Status({ value }: { value: string }) {
   );
 }
 
-function Bars({ values }: { values: number[] }) {
+function Bars({ data }: { data: { label: string; value: number }[] }) {
   return (
     <>
-      {values.map((value, index) => (
-        <div key={index} className="group relative flex h-full w-[9%] items-end justify-center">
-          <div
-            style={{ height: `${value}%` }}
-            className={`w-full max-w-10 rounded-t-[7px] transition-colors ${index === 5 ? 'bg-[#33432b]' : 'bg-surface-mint group-hover:bg-[#6b7f5b]'}`}
-          >
-            <div className="absolute -top-7 left-1/2 hidden -translate-x-1/2 rounded bg-[#202808] px-2 py-1 text-[9px] text-white group-hover:block">
-              ${(value * 82).toLocaleString()}
+      {data.map(({ label, value }, index) => (
+        <div
+          key={label}
+          className="group flex h-full min-w-0 flex-1 flex-col items-center justify-end"
+        >
+          <div className="relative flex w-full flex-1 items-end justify-center">
+            <div
+              style={{ height: `${value}%` }}
+              className={`relative w-full max-w-10 rounded-t-[7px] transition-colors ${
+                index === 5 ? 'bg-[#33432b]' : 'bg-surface-mint group-hover:bg-[#6b7f5b]'
+              }`}
+            >
+              <div className="pointer-events-none absolute -top-7 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded bg-[#202808] px-2 py-1 text-[9px] text-white group-hover:block">
+                ${(value * 82).toLocaleString()}
+              </div>
             </div>
           </div>
+          <span className="mt-2 text-center text-[10px] leading-none text-[#5c5749]">{label}</span>
         </div>
       ))}
     </>
