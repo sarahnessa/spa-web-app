@@ -44,6 +44,9 @@ const services = [
   },
 ];
 
+const DEMO_BOOKING_NOTE =
+  'Demo site only: no real appointment will be booked or charged, and any confirmation email is a simulation.';
+
 interface Clinician {
   name: string;
   specialties: string[];
@@ -818,11 +821,11 @@ export default function Booking() {
             )}
 
             {/* Navigation */}
-            <div className="flex justify-between mt-8">
+            <div className="flex items-start justify-between gap-4 mt-8">
               {stepIndex > 0 ? (
                 <button
                   onClick={back}
-                  className="px-6 py-2.5 rounded-full text-sm font-semibold border"
+                  className="shrink-0 self-start whitespace-nowrap px-6 py-2.5 rounded-full text-sm font-semibold border"
                   style={{
                     borderColor: 'var(--border)',
                     color: 'var(--foreground)',
@@ -837,15 +840,15 @@ export default function Booking() {
                 <button
                   onClick={next}
                   disabled={!canProceed()}
-                  className="px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 disabled:opacity-40"
+                  className="shrink-0 px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 disabled:opacity-40"
                   style={{ backgroundColor: 'var(--primary-strong)', color: 'white' }}
                 >
                   Continue
                 </button>
               ) : (
-                <div className="flex flex-col items-end gap-2">
+                <div className="flex flex-col items-end gap-2 max-w-xs text-right">
                   {submitError && (
-                    <p role="alert" className="max-w-xs text-right text-sm text-red-700">
+                    <p role="alert" className="text-sm text-red-700">
                       {submitError}
                     </p>
                   )}
@@ -859,6 +862,12 @@ export default function Booking() {
                   >
                     {isSubmitting ? 'Sending confirmation…' : 'Confirm Booking'}
                   </button>
+                  <p
+                    className="text-xs leading-relaxed font-semibold"
+                    style={{ color: 'var(--primary-strong)' }}
+                  >
+                    {DEMO_BOOKING_NOTE}
+                  </p>
                 </div>
               )}
             </div>
