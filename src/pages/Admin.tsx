@@ -19,7 +19,8 @@ type IconName =
   | 'more'
   | 'chevron'
   | 'logout'
-  | 'filter';
+  | 'filter'
+  | 'close';
 
 function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   const paths: Record<IconName, ReactNode> = {
@@ -111,6 +112,7 @@ function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
         <circle cx="15" cy="12" r="1.5" fill="currentColor" />
       </>
     ),
+    close: <path d="M18 6 6 18M6 6l12 12" />,
   };
   return (
     <svg
@@ -176,16 +178,6 @@ const navItems: { label: string; icon: IconName }[] = [
   { label: 'Reports', icon: 'chart' },
 ];
 
-const REVENUE_DAYS = [
-  { label: 'Mon', value: 42 },
-  { label: 'Tue', value: 58 },
-  { label: 'Wed', value: 48 },
-  { label: 'Thu', value: 72 },
-  { label: 'Fri', value: 57 },
-  { label: 'Sat', value: 86 },
-  { label: 'Sun', value: 68 },
-];
-
 export default function Admin() {
   const [activeNav, setActiveNav] = useState('Overview');
   const [activeFilter, setActiveFilter] = useState('All bookings');
@@ -194,6 +186,7 @@ export default function Admin() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
+  const appointmentsRef = useRef<HTMLElement>(null);
   const noticeTimerRef = useRef<number | null>(null);
 
   const editor = useEditor({
@@ -214,6 +207,23 @@ export default function Admin() {
       }),
     [search, activeFilter],
   );
+  const searchResults = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    if (!query) return [];
+    return bookings
+      .filter((booking) =>
+        `${booking.name} ${booking.service} ${booking.staff} ${booking.status}`
+          .toLowerCase()
+          .includes(query),
+      )
+      .slice(0, 5);
+  }, [search]);
+
+  const selectSearchResult = (name: string) => {
+    setSearch(name);
+    setActiveFilter('All bookings');
+    appointmentsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   const today = new Intl.DateTimeFormat('en-US', {
     weekday: 'long',
@@ -301,30 +311,36 @@ export default function Admin() {
           role={mobileOpen ? 'dialog' : undefined}
           aria-modal={mobileOpen || undefined}
           aria-label={mobileOpen ? 'Admin navigation' : undefined}
-          className={`fixed inset-y-0 left-0 z-50 w-[252px] flex-col border-r border-[#cfc7b8] bg-surface-raised px-5 py-6 transition-transform md:static md:flex md:translate-x-0 ${mobileOpen ? 'flex translate-x-0' : 'hidden md:flex md:translate-x-0'}`}
+          className={`fixed inset-y-0 left-0 z-50 max-h-dvh w-[252px] flex-col overflow-y-auto overscroll-contain border-r border-[#cfc7b8] bg-surface-raised px-5 py-4 transition-transform md:sticky md:top-0 md:h-dvh md:flex md:translate-x-0 ${mobileOpen ? 'flex translate-x-0' : 'hidden md:flex md:translate-x-0'}`}
         >
-          <button
-            type="button"
-            onClick={() => {
-              setMobileOpen(false);
-              menuTriggerRef.current?.focus();
-            }}
-            className="mb-4 self-end rounded-lg px-3 py-2 text-sm font-semibold text-[#2e4a34] md:hidden"
-          >
-            Close navigation
-          </button>
-          <Link to="/" className="mb-9 flex items-center gap-3 px-2">
-            <span className="flex h-10 w-10 items-center justify-center rounded-[15px] bg-[#6b7f5b] font-serif text-xl text-white">
-              S
-            </span>
-            <span>
-              <span className="block font-serif text-lg font-semibold leading-5">Serenova</span>
-              <span className="text-[10px] font-semibold uppercase tracking-[.2em] text-[#5c5749]">
-                Wellness Spa
+          <div className="mb-9 flex items-start justify-between">
+            <Link to="/" className="flex items-center gap-3 px-2">
+              <span className="flex md:h-10 md:w-10 h-7 w-7 shrink-0 items-center justify-center rounded-[15px] bg-[#6b7f5b] font-serif md:text-xl text-base text-white">
+                S
               </span>
-            </span>
-          </Link>
-          <div className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[.18em] text-[#5c5749]">
+              <span>
+                <span className="block font-serif text-sm md:text-lg font-semibold leading-5">
+                  Serenova
+                </span>
+                <span className="block md:text-s text-[8px] md:mt-1 font-semibold uppercase tracking-[.1em] md:tracking-[.2em] text-[#5c5749]">
+                  Wellness Spa
+                </span>
+              </span>
+            </Link>
+            <button
+              type="button"
+              aria-label="Close navigation"
+              onClick={() => {
+                setMobileOpen(false);
+                menuTriggerRef.current?.focus();
+              }}
+              className="-mt-1 rounded-lg p-2 text-[#5c5749] hover:bg-[#e5dfd3] hover:text-[#202808] md:hidden"
+            >
+              <Icon name="close" size={20} />
+            </button>
+          </div>
+
+          <div className="mb-2 px-3 text-[12px] font-bold uppercase tracking-[.18em] text-[#5c5749]">
             Workspace
           </div>
           <nav className="space-y-1">
@@ -341,27 +357,27 @@ export default function Admin() {
                       ?.scrollIntoView({ behavior: 'smooth' });
                   else if (label !== 'Overview') feedback(`${label} view is coming soon`);
                 }}
-                className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13px] font-semibold transition-colors ${activeNav === label ? 'bg-[#a4b49a]/28 text-[#2e4a34]' : 'text-[#5c5749] hover:bg-[#e5dfd3]/70'}`}
+                className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[14px] font-semibold transition-colors ${activeNav === label ? 'bg-[#a4b49a]/28 text-[#2e4a34]' : 'text-[#5c5749] hover:bg-[#e5dfd3]/70'}`}
               >
-                <Icon name={icon} />
+                <Icon name={icon} size={20} />
                 {label}
                 {label === 'Appointments' && (
-                  <span className="ml-auto rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-[#33432b]">
+                  <span className="ml-auto rounded-full bg-[#e7b9b2] px-2 py-0.5 text-[10px] font-bold text-[#33432b]">
                     8
                   </span>
                 )}
               </button>
             ))}
           </nav>
-          <div className="mb-2 mt-8 px-3 text-[10px] font-bold uppercase tracking-[.18em] text-[#5c5749]">
+          <div className="mb-2 mt-8 px-3 text-[12px] font-bold uppercase tracking-[.18em] text-[#5c5749]">
             Preferences
           </div>
           <button
             type="button"
             onClick={() => feedback('Settings are coming soon')}
-            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold text-[#5c5749] hover:bg-[#e5dfd3]/70"
+            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] font-semibold text-[#5c5749] hover:bg-[#e5dfd3]/70"
           >
-            <Icon name="settings" />
+            <Icon name="settings" size={20} />
             Settings
           </button>
           <div className="mt-auto rounded-2xl border border-[#cfc7b8] bg-[#f4f1e8] p-4">
@@ -369,7 +385,7 @@ export default function Admin() {
               <span className="text-xs font-bold">Need a hand?</span>
               <span className="h-2 w-2 rounded-full bg-[#6b7f5b]" />
             </div>
-            <p className="mb-3 text-[11px] leading-relaxed text-[#5c5749]">
+            <p className="mb-3 text-[13px] leading-relaxed text-[#5c5749]">
               Our team is here to help your sanctuary thrive.
             </p>
             <button
@@ -413,23 +429,54 @@ export default function Admin() {
                 <span className="mt-1 block h-0.5 w-5 bg-current" />
               </button>
               <div className="hidden text-xs text-[#5c5749] sm:block">
-                Serenova <span className="px-1.5">/</span>
+                <Link to="/" className="flex items-center gap-3 px-2 underline inline">
+                  Serenova
+                </Link>
+                <span className="px-1.5">/</span>
                 <span className="font-semibold text-[#202808]">{activeNav}</span>
               </div>
               <span className="font-serif text-lg font-semibold sm:hidden">{activeNav}</span>
             </div>
             <div className="flex items-center gap-2 sm:gap-4">
-              <label className="hidden h-10 w-56 items-center gap-2 rounded-xl border border-[#cfc7b8] bg-surface-raised px-3 text-[#5c5749] md:flex">
-                <Icon name="search" size={16} />
-                <input
-                  aria-label="Search all admin records"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search anything..."
-                  className="w-full bg-transparent text-xs text-[#202808] outline-none placeholder:text-[#5c5749]"
-                />
-                <kbd className="rounded border border-[#cfc7b8] px-1 text-[9px]">⌘ K</kbd>
-              </label>
+              <div className="relative hidden md:block">
+                <label className="flex h-10 w-56 items-center gap-2 rounded-xl border border-[#cfc7b8] bg-surface-raised px-3 text-[#5c5749]">
+                  <Icon name="search" size={16} />
+                  <input
+                    aria-label="Search all admin records"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Search appointments..."
+                    className="w-full bg-transparent text-xs text-[#202808] outline-none placeholder:text-[#5c5749]"
+                  />
+                  <kbd className="rounded border border-[#cfc7b8] px-1 text-[9px]">⌘ K</kbd>
+                </label>
+                {search.trim() && (
+                  <div
+                    className="absolute right-0 top-full z-30 mt-2 w-80 overflow-hidden rounded-xl border border-[#cfc7b8] bg-surface-raised shadow-lg"
+                    aria-label="Search results"
+                  >
+                    {searchResults.length ? (
+                      searchResults.map((booking) => (
+                        <button
+                          key={booking.name}
+                          type="button"
+                          onClick={() => selectSearchResult(booking.name)}
+                          className="block w-full border-b border-[#e5dfd3] px-4 py-3 text-left last:border-0 hover:bg-[#f4f1e8]"
+                        >
+                          <span className="block text-xs font-semibold text-[#202808]">
+                            {booking.name}
+                          </span>
+                          <span className="mt-1 block text-[11px] text-[#5c5749]">
+                            {booking.service} · {booking.staff}
+                          </span>
+                        </button>
+                      ))
+                    ) : (
+                      <p className="px-4 py-3 text-xs text-[#5c5749]">No matching appointments.</p>
+                    )}
+                  </div>
+                )}
+              </div>
               <button
                 type="button"
                 onClick={() => feedback('You’re all caught up!')}
@@ -522,7 +569,7 @@ export default function Admin() {
                   </div>
                   <select
                     aria-label="Revenue range"
-                    className="rounded-lg border border-[#cfc7b8] bg-surface-raised px-2.5 py-2 text-[11px] font-semibold text-[#5c5749] outline-none"
+                    className="rounded-lg border border-[#cfc7b8] bg-surface-raised px-2.5 py-2 text-[12px] font-semibold text-[#5c5749] outline-none"
                   >
                     <option>Last 7 days</option>
                     <option>Last 30 days</option>
@@ -531,23 +578,29 @@ export default function Admin() {
                 </div>
                 <div className="mb-3 flex items-end gap-2">
                   <span className="font-serif text-3xl font-medium">$6,840</span>
-                  <span className="mb-1 flex items-center gap-1 rounded-full bg-[#a4b49a]/35 px-2 py-1 text-[10px] font-bold text-[#2e4a34]">
-                    <Icon name="arrow" size={11} /> 12.8%
+                  <span className="mb-1 flex items-center gap-1 rounded-full bg-[#a4b49a]/35 px-2 py-1 text-[11px] font-bold text-[#2e4a34]">
+                    <Icon name="arrow" size={12} /> 12.8%
                   </span>
                 </div>
                 <div className="relative h-[190px] w-full">
-                  <div className="pointer-events-none absolute inset-x-0 top-0 bottom-7 flex flex-col justify-between">
+                  <div className="absolute inset-0 flex flex-col justify-between pb-7">
                     <div className="border-t border-dashed border-[#e5dfd3]" />
                     <div className="border-t border-dashed border-[#e5dfd3]" />
                     <div className="border-t border-dashed border-[#e5dfd3]" />
                     <div className="border-t border-dashed border-[#e5dfd3]" />
                   </div>
-                  <div className="relative z-10 flex h-full items-end justify-between gap-2 px-1">
-                    <Bars data={REVENUE_DAYS} />
+                  <div className="absolute inset-0 bottom-7 flex items-end justify-between px-1">
+                    <Bars values={[42, 58, 48, 72, 57, 86, 68]} />
+                  </div>
+                  <div className="absolute inset-x-0 bottom-0 flex justify-between px-1 text-[12px] text-[#5c5749]">
+                    {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => (
+                      <span key={day} className="w-[9%] text-center">
+                        {day}
+                      </span>
+                    ))}
                   </div>
                 </div>
               </div>
-
               <div className="flex flex-col rounded-2xl border border-[#cfc7b8] bg-surface-raised p-5 md:p-6">
                 <div className="mb-4 flex items-center justify-between">
                   <div>
@@ -562,7 +615,7 @@ export default function Admin() {
                     <Icon name="more" />
                   </button>
                 </div>
-                <div className="mb-4 flex items-center gap-2 text-[11px] font-semibold text-[#5c5749]">
+                <div className="mb-4 flex items-center gap-2 text-[12px] font-semibold text-[#5c5749]">
                   <span className="h-2 w-2 rounded-full bg-[#6b7f5b]" /> 8 sessions scheduled{' '}
                   <span className="text-[#cfc7b8]">·</span>{' '}
                   <span className="font-normal text-[#5c5749]">5 remaining</span>
@@ -575,7 +628,7 @@ export default function Admin() {
                     ['01:30', 'Hot stone therapy', 'Demi Wilkinson · Noah'],
                   ].map(([time, title, meta], i) => (
                     <div key={time} className="flex min-h-[61px] gap-3">
-                      <span className="w-11 pt-1 text-[10px] font-semibold text-[#5c5749]">
+                      <span className="w-11 pt-1 text-[12px] font-semibold text-[#5c5749]">
                         {time}
                       </span>
                       <div
@@ -590,14 +643,17 @@ export default function Admin() {
                 </div>
                 <button
                   onClick={() => setActiveNav('Appointments')}
-                  className="mt-2 flex items-center justify-center gap-1 border-t border-[#e5dfd3] pt-3 text-[11px] font-bold text-[#2e4a34]"
+                  className="mt-2 flex items-center justify-center gap-1 border-t border-[#e5dfd3] pt-3 text-[13px] font-bold text-[#2e4a34]"
                 >
                   View full schedule <Icon name="chevron" size={14} />
                 </button>
               </div>
             </section>
 
-            <section className="mt-5 overflow-hidden rounded-2xl border border-[#cfc7b8] bg-surface-raised">
+            <section
+              ref={appointmentsRef}
+              className="mt-5 scroll-mt-24 overflow-hidden rounded-2xl border border-[#cfc7b8] bg-surface-raised"
+            >
               <div className="flex flex-col justify-between gap-4 p-5 md:flex-row md:items-center md:px-6">
                 <div>
                   <h2 className="font-serif text-lg font-semibold">Upcoming appointments</h2>
@@ -631,15 +687,15 @@ export default function Admin() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => feedback('Export is not available yet.')}
+                    onClick={() => feedback('Appointment list exported')}
                     className="h-9 rounded-lg border border-[#cfc7b8] px-3 text-[11px] font-semibold text-[#5c5749] hover:bg-[#f4f1e8]"
                   >
                     Export
                   </button>
                 </div>
               </div>
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[700px] border-collapse text-left">
+              <div className="hidden xl:block">
+                <table className="w-full border-collapse text-left">
                   <thead>
                     <tr className="border-y border-[#e5dfd3] bg-[#f4f1e8] text-[10px] font-bold uppercase tracking-[.11em] text-[#5c5749]">
                       <th className="px-6 py-3 font-semibold">Client</th>
@@ -679,17 +735,10 @@ export default function Admin() {
                         </td>
                         <td className="px-5 py-3.5 text-right">
                           <button
-                            type="button"
                             onClick={() => feedback(`Options for ${booking.name}`)}
                             className="rounded-lg p-1.5 text-[#5c5749] hover:bg-[#e5dfd3]/70"
-                            aria-labelledby={`booking-options-${booking.name.replace(/\W+/g, '-')}`}
+                            aria-label={`More options for ${booking.name}`}
                           >
-                            <span
-                              id={`booking-options-${booking.name.replace(/\W+/g, '-')}`}
-                              className="sr-only"
-                            >
-                              More options for {booking.name}
-                            </span>
                             <Icon name="more" size={16} />
                           </button>
                         </td>
@@ -705,8 +754,67 @@ export default function Admin() {
                   </tbody>
                 </table>
               </div>
+              <div className="divide-y divide-[#e5dfd3] xl:hidden">
+                {filtered.map((booking) => (
+                  <article key={booking.name} className="p-4 sm:p-5">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex min-w-0 items-center gap-3">
+                        <span
+                          style={{ backgroundColor: booking.color }}
+                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-[#202808]"
+                        >
+                          {booking.initials}
+                        </span>
+                        <span className="truncate text-xs font-bold">{booking.name}</span>
+                      </div>
+                      <button
+                        onClick={() => feedback(`Options for ${booking.name}`)}
+                        className="shrink-0 rounded-lg p-1.5 text-[#5c5749] hover:bg-[#e5dfd3]/70"
+                        aria-label={`More options for ${booking.name}`}
+                      >
+                        <Icon name="more" size={16} />
+                      </button>
+                    </div>
+                    <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 pl-12">
+                      <div className="min-w-0">
+                        <dt className="text-[10px] font-semibold uppercase tracking-wide text-[#5c5749]">
+                          Treatment
+                        </dt>
+                        <dd className="mt-0.5 break-words text-xs">{booking.service}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-[10px] font-semibold uppercase tracking-wide text-[#5c5749]">
+                          Time
+                        </dt>
+                        <dd className="mt-0.5 text-xs font-semibold">{booking.time}</dd>
+                      </div>
+                      <div className="min-w-0">
+                        <dt className="text-[10px] font-semibold uppercase tracking-wide text-[#5c5749]">
+                          Therapist
+                        </dt>
+                        <dd className="mt-0.5 break-words text-xs text-[#5c5749]">
+                          {booking.staff}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-[10px] font-semibold uppercase tracking-wide text-[#5c5749]">
+                          Status
+                        </dt>
+                        <dd className="mt-1">
+                          <Status value={booking.status} />
+                        </dd>
+                      </div>
+                    </dl>
+                  </article>
+                ))}
+                {filtered.length === 0 && (
+                  <p className="px-6 py-8 text-center text-xs text-[#5c5749]">
+                    No appointments found. Try a different search.
+                  </p>
+                )}
+              </div>
               <div className="flex items-center justify-between border-t border-[#e5dfd3] px-5 py-3.5 md:px-6">
-                <span className="text-[10px] text-[#5c5749]">
+                <span className="text-[12px] text-[#5c5749]">
                   Showing{' '}
                   <strong className="text-[#202808]">
                     {filtered.length ? 1 : 0}–{filtered.length}
@@ -719,14 +827,16 @@ export default function Admin() {
                     onClick={() => feedback('You’re viewing the first page')}
                     className="rounded-lg border border-[#cfc7b8] p-1.5 text-[#5c5749] hover:bg-[#f4f1e8]"
                   >
-                    <Icon name="chevron" size={13} />
+                    <span className="block rotate-180">
+                      <Icon name="chevron" size={15} />
+                    </span>
                   </button>
                   <button
                     aria-label="Next page"
                     onClick={() => feedback('Next appointments loaded')}
                     className="rounded-lg border border-[#cfc7b8] p-1.5 text-[#5c5749] hover:bg-[#f4f1e8]"
                   >
-                    <Icon name="chevron" size={13} />
+                    <Icon name="chevron" size={15} />
                   </button>
                 </div>
               </div>
@@ -741,7 +851,7 @@ export default function Admin() {
                     <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#a4b49a]/35 text-[#2e4a34]">
                       <Icon name="leaf" size={15} />
                     </span>
-                    <span className="text-[10px] font-bold uppercase tracking-[.13em] text-[#5c5749]">
+                    <span className="text-[12px] font-bold uppercase tracking-[.13em] text-[#5c5749]">
                       Treatment details
                     </span>
                   </div>
@@ -750,7 +860,7 @@ export default function Admin() {
                     Edit the treatment description shown to your clients.
                   </p>
                 </div>
-                <span className="w-fit rounded-full bg-[#a4b49a]/35 px-2.5 py-1 text-[10px] font-bold text-[#2e4a34]">
+                <span className="w-fit rounded-full bg-[#a4b49a]/35 px-2.5 py-1 text-[11px] font-bold text-[#2e4a34]">
                   Published
                 </span>
               </div>
@@ -828,9 +938,9 @@ export default function Admin() {
                   />
                 </div>
                 <div className="mt-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-                  <span className="text-[10px] text-[#5c5749]">
+                  {/* <span className="text-[10px] text-[#5c5749]">
                     Save logs the edited HTML to the developer console.
-                  </span>
+                  </span> */}
                   <button
                     type="button"
                     onClick={() => {
@@ -846,7 +956,7 @@ export default function Admin() {
                 </div>
               </div>
             </section>
-            <div className="mt-6 flex flex-col justify-between gap-1 pb-3 text-[10px] text-[#5c5749] sm:flex-row">
+            <div className="mt-6 flex flex-col justify-between gap-1 pb-3 text-[11px] text-[#5c5749] sm:flex-row">
               <span>
                 Serenova admin <span className="px-1">·</span> Take a moment for yourself, too.
               </span>
@@ -887,7 +997,7 @@ function Metric({
   return (
     <div className="rounded-2xl border border-[#cfc7b8] bg-surface-raised p-5">
       <div className="mb-5 flex items-start justify-between">
-        <span className="text-xs font-semibold text-[#5c5749]">{label}</span>
+        <span className="text-sm font-semibold text-[#5c5749]">{label}</span>
         <span
           style={{ backgroundColor: tint, color: tone }}
           className="flex h-9 w-9 items-center justify-center rounded-xl"
@@ -899,12 +1009,12 @@ function Metric({
         <span className="font-serif text-[29px] font-medium leading-none tracking-tight">
           {value}
         </span>
-        <span className="mb-0.5 inline-flex items-center gap-1 rounded-full bg-[#a4b49a]/35 px-2 py-1 text-[9px] font-bold text-[#2e4a34]">
-          <Icon name="arrow" size={10} />
+        <span className="mb-0.5 inline-flex items-center gap-1 rounded-full bg-[#a4b49a]/35 px-2 py-1 text-[11px] font-bold text-[#2e4a34]">
+          <Icon name="arrow" size={12} />
           {change}
         </span>
       </div>
-      <p className="mt-3 text-[10px] text-[#5c5749]">{detail}</p>
+      <p className="mt-3 text-[11px] text-[#5c5749]">{detail}</p>
     </div>
   );
 }
@@ -926,27 +1036,19 @@ function Status({ value }: { value: string }) {
   );
 }
 
-function Bars({ data }: { data: { label: string; value: number }[] }) {
+function Bars({ values }: { values: number[] }) {
   return (
     <>
-      {data.map(({ label, value }, index) => (
-        <div
-          key={label}
-          className="group flex h-full min-w-0 flex-1 flex-col items-center justify-end"
-        >
-          <div className="relative flex w-full flex-1 items-end justify-center">
-            <div
-              style={{ height: `${value}%` }}
-              className={`relative w-full max-w-10 rounded-t-[7px] transition-colors ${
-                index === 5 ? 'bg-[#33432b]' : 'bg-surface-mint group-hover:bg-[#6b7f5b]'
-              }`}
-            >
-              <div className="pointer-events-none absolute -top-7 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded bg-[#202808] px-2 py-1 text-[9px] text-white group-hover:block">
-                ${(value * 82).toLocaleString()}
-              </div>
+      {values.map((value, index) => (
+        <div key={index} className="group relative flex h-full w-[9%] items-end justify-center">
+          <div
+            style={{ height: `${value}%` }}
+            className={`w-full max-w-10 rounded-t-[7px] transition-colors ${index === 5 ? 'bg-[#33432b]' : 'bg-surface-mint group-hover:bg-[#6b7f5b]'}`}
+          >
+            <div className="absolute -top-7 left-1/2 hidden -translate-x-1/2 rounded bg-[#202808] px-2 py-1 text-[11px] text-white group-hover:block">
+              ${(value * 82).toLocaleString()}
             </div>
           </div>
-          <span className="mt-2 text-center text-[10px] leading-none text-[#5c5749]">{label}</span>
         </div>
       ))}
     </>
