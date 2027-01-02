@@ -151,7 +151,7 @@ select {
   width: 2rem;
   height: 2rem;
   border: 3px solid var(--tint-mint-soft);
-  border-top-color: var(--tint-mint-border);
+  border-top-color: var(--tint-primary-deep);
   border-radius: 50%;
   animation: page-spin 0.75s linear infinite;
   color: var(--primary-strong);

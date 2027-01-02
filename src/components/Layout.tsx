@@ -1,6 +1,7 @@
 import { Link, useLocation, Outlet, ScrollRestoration, useNavigation } from 'react-router';
 import { useEffect, useRef, useState } from 'react';
 import { BlobSmall } from './Blobs';
+import { PageLoader } from './PageLoader';
 
 const navLinks = [
   { to: '/', label: 'Home' },
@@ -153,27 +154,7 @@ export default function Layout() {
         )}
       </header>
 
-      <main style={{ flex: 1 }}>
-        {isLoading ? (
-          <div
-            role="status"
-            aria-label="Loading page"
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '0.75rem',
-              padding: '4rem 1rem',
-            }}
-          >
-            <div className="page-spinner" />
-            <span>Loading...</span>
-          </div>
-        ) : (
-          <Outlet />
-        )}
-      </main>
+      <main style={{ flex: 1 }}>{isLoading ? <PageLoader /> : <Outlet />}</main>
 
       <footer style={{ backgroundColor: 'var(--card)', borderTop: '1px solid var(--border)' }}>
         <div className="max-w-6xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">

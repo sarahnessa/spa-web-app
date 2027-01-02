@@ -328,7 +328,7 @@ export default function Booking() {
           <div className="mt-4">
             <Link
               to="/medical-intake"
-              className="inline-block px-7 py-3 rounded-full text-sm font-semibold border transition-opacity hover:opacity-80"
+              className=" mb-6 inline-block px-7 py-3 rounded-full text-sm font-semibold border transition-opacity hover:opacity-80"
               style={{ borderColor: 'var(--primary)', color: 'var(--primary)' }}
             >
               Fill Out Medical Intake Form

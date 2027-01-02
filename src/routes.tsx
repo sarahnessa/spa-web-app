@@ -1,24 +1,16 @@
 // routes.tsx
 import { createBrowserRouter } from 'react-router';
 import Layout from './components/Layout';
+import { PageLoader } from './components/PageLoader';
 import Home from './pages/Home';
 
-function PageFallback() {
-  return (
-    <div
-      className="min-h-screen flex items-center justify-center"
-      style={{ color: 'var(--muted-foreground)' }}
-    >
-      Loading...
-    </div>
-  );
-}
+const FullScreenFallback = () => <PageLoader fullScreen />;
 
 export const router = createBrowserRouter(
   [
     {
       path: '/admin',
-      HydrateFallback: PageFallback,
+      HydrateFallback: FullScreenFallback,
       lazy: async () => ({
         Component: (await import('./pages/Admin')).default,
       }),
@@ -26,7 +18,7 @@ export const router = createBrowserRouter(
     {
       path: '/',
       Component: Layout,
-      HydrateFallback: PageFallback,
+      HydrateFallback: FullScreenFallback,
       children: [
         { index: true, Component: Home },
         {
